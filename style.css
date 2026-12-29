@@ -212,3 +212,130 @@
 .profession-group{color:#d6af58;margin:1rem 0 .4rem;font-size:1rem}
 
 .living-portrait .portrait-frame[hidden]{display:none!important}
+
+/* Squad artwork alignment: positions measured against the 1536 × 1024 board.
+   Keep the illustrated gold outlines visible rather than adding a large rectangle. */
+.squad-board .squad-hotspot{box-sizing:border-box;border:0;border-radius:0;gap:0;padding:0}
+.squad-board .slot-1{left:16.28%;top:19.34%;width:71.94%;height:19.63%}
+.squad-board .slot-2{left:18.82%;top:38.77%;width:52.70%;height:13.10%}
+.squad-board .slot-3{left:18.82%;top:52.25%;width:52.70%;height:13.10%}
+.squad-board .slot-4{left:18.82%;top:65.72%;width:52.70%;height:13.10%}
+.squad-board .slot-5{left:18.82%;top:79.20%;width:52.70%;height:13.10%}
+.squad-board .replacement,.squad-board .replacement:hover,.squad-board .replacement:focus-visible{background:transparent;border:0;overflow:visible;box-shadow:none}
+.squad-board .replacement::before{
+  content:"";position:absolute;inset:1.37cqw .76cqw 1.02cqw 7.6cqw;
+  background:linear-gradient(110deg,#183453,#13191f 72%);
+  clip-path:polygon(0 0,96% 0,100% 30%,100% 70%,96% 100%,0 100%);
+}
+.squad-board .slot-1.replacement::before{inset:3.57cqw .88cqw 1.65cqw 14.32cqw;clip-path:polygon(0 0,96.6% 0,100% 29%,100% 71%,96.6% 100%,0 100%)}
+.squad-board .replacement .living-portrait{position:absolute;left:.79cqw;top:.68cqw;width:7.5cqw;height:7.5cqw;z-index:1;overflow:visible}
+.squad-board .slot-1.replacement .living-portrait{left:2.56cqw;top:1.40cqw;width:10.6cqw;height:10.6cqw}
+.squad-board .replacement .living-portrait::before{content:"";position:absolute;inset:-.32cqw;background:radial-gradient(circle,#16304b,#111b26);border-radius:50%;z-index:-1}
+.squad-board .slot-1.replacement .living-portrait::before{inset:-.55cqw}
+.squad-board .replacement .slot-details{position:absolute;inset:1.53cqw 2.7cqw .96cqw 10.4cqw;display:flex;flex-direction:column;justify-content:center;gap:.12cqw;min-width:0;overflow:hidden}
+.squad-board .slot-1.replacement .slot-details{inset:3.72cqw 3.3cqw 1.8cqw 16.1cqw;gap:.18cqw}
+.squad-board .replacement .slot-details>strong{font-size:1.58cqw;line-height:1.1;color:#ffe0a0}
+.squad-board .slot-1.replacement .slot-details>strong{font-size:2.15cqw}
+.squad-board .replacement .slot-sub{font-size:1.05cqw;line-height:1.05;color:#f5a6cc}
+.squad-board .slot-1.replacement .slot-sub{font-size:1.22cqw}
+.squad-board .replacement .slot-professions{gap:.24cqw}
+.squad-board .replacement .compact-progress.living-ready{display:grid;grid-template-columns:11cqw minmax(0,1fr) 4.4cqw;align-items:center;gap:.48cqw}
+.squad-board .slot-1.replacement .compact-progress.living-ready{grid-template-columns:12.8cqw minmax(0,1fr) 5.1cqw}
+.squad-board .replacement .compact-progress.living-ready .compact-label{display:contents}
+.squad-board .replacement .compact-label>span{font-size:1.04cqw;line-height:1.1;color:#f8e5c4}
+.squad-board .slot-1.replacement .compact-label>span{font-size:1.19cqw}
+.squad-board .replacement .compact-label>span:first-child{grid-column:1;grid-row:1}
+.squad-board .replacement .compact-label>span:last-child{grid-column:3;grid-row:1;text-align:right}
+.squad-board .replacement .compact-progress .living-canvas{grid-column:2;grid-row:1;width:100%;height:.83cqw}
+.squad-board .slot-1.replacement .compact-progress .living-canvas{height:1.03cqw}
+.squad-board .replacement .compact-progress .progress-fallback .prof{font-size:1cqw}
+.squad-board .replacement .compact-missing strong,.squad-board .replacement .compact-missing small{font-size:1.02cqw}
+.squad-board .replacement .slot-arrow{position:absolute;right:1.55cqw;top:50%;transform:translateY(-50%);font-size:1.7cqw;line-height:1;color:#f4cc7e}
+.squad-board .slot-1.replacement .slot-arrow{top:57%}
+.squad-board .replacement:hover::before,.squad-board .replacement:focus-visible::before{background:linear-gradient(110deg,#295276,#1b2836 72%)}
+.squad-board .squad-hotspot:not(.replacement):hover,.squad-board .squad-hotspot:not(.replacement):focus-visible{border:1px solid #ffe0a0;border-radius:1cqw;box-shadow:inset 0 0 12px #ffce6a44}
+.squad-board .replacement:focus-visible{outline:2px solid #ffe0a0;outline-offset:1px;border-radius:1cqw}
+
+/* Enchanted gold — site-wide decorative metal framing, not a loading indicator.
+   Only the border highlights move; text, artwork and controls remain stationary. */
+@property --brobson-gold-angle {
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:18deg;
+}
+@keyframes brobson-gold-sweep {
+  from { --brobson-gold-angle:18deg; }
+  to { --brobson-gold-angle:378deg; }
+}
+@keyframes brobson-gold-breathe {
+  0%,100% { box-shadow:0 0 0 1px #926020,0 0 5px #d2a24a42; }
+  50% { box-shadow:0 0 0 1px #b88332,0 0 9px #f3c7616b; }
+}
+:where(.header-frame,.overview-hero,.illustrated-hero,.guild-hero,
+       .original-guide,.squad-board,.join-community,main .panel) {
+  --brobson-rim:3px;
+  --brobson-speed:15s;
+  position:relative;
+}
+/* Heavier forged edge for the big illustrations Jenny pointed out. */
+.header-frame,.overview-hero,.illustrated-hero,.guild-hero {
+  --brobson-rim:6px;
+  --brobson-speed:12s;
+}
+.original-guide,.squad-board,.join-community {
+  --brobson-rim:4px;
+  --brobson-speed:17s;
+}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
+  :where(.header-frame,.overview-hero,.illustrated-hero,.guild-hero,
+         .original-guide,.squad-board,.join-community,main .panel)::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    padding:var(--brobson-rim);
+    box-sizing:border-box;
+    pointer-events:none;
+    z-index:6;
+    /* Warm bronze shadows, burnished gold rails, and narrow traveling glints. */
+    background:conic-gradient(from var(--brobson-gold-angle),
+      #8d571f 0deg,#d5a446 18deg,#edc873 42deg,
+      #fff2b8 53deg,#f7db87 58deg,#b27c2e 75deg,
+      #9a6229 114deg,#e5b95d 153deg,#f8d989 170deg,
+      #d1a149 198deg,#a36a2a 239deg,#c49339 273deg,
+      #ffe4a2 304deg,#f7ce73 312deg,#956025 342deg,#8d571f 360deg);
+    box-shadow:inset 0 0 0 1px #75461f,inset 0 0 0 2px #ffebba67;
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+    mask-composite:exclude;
+    animation:brobson-gold-sweep var(--brobson-speed) linear infinite;
+  }
+  /* Small content cards move more slowly, with staggered highlights. */
+  main .panel:nth-child(even)::after { animation-delay:-6s; }
+  .header-frame::after { border-radius:0; }
+}
+/* A lightweight equivalent for standalone <img> artwork (can't host pseudo-elements). */
+:where(.themed-guide > img.artwork,.guild-coming > img.artwork,.image-page > img.artwork) {
+  border:3px solid #c99b43;
+  border-radius:9px;
+  animation:brobson-gold-breathe 8s ease-in-out infinite;
+}
+.image-page > img.artwork { border:3px solid #c99b43; }
+@media(max-width:600px) {
+  .header-frame,.overview-hero,.illustrated-hero,.guild-hero { --brobson-rim:4px; }
+  .original-guide,.squad-board,.join-community { --brobson-rim:3px; }
+  main .panel { --brobson-rim:2px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  :where(.header-frame,.overview-hero,.illustrated-hero,.guild-hero,
+         .original-guide,.squad-board,.join-community,main .panel)::after,
+  :where(.themed-guide > img.artwork,.guild-coming > img.artwork,.image-page > img.artwork) {
+    animation:none!important;
+  }
+}
+@media print {
+  :where(.header-frame,.overview-hero,.illustrated-hero,.guild-hero,
+         .original-guide,.squad-board,.join-community,main .panel)::after { display:none!important;animation:none!important; }
+  :where(.themed-guide > img.artwork,.guild-coming > img.artwork,.image-page > img.artwork) {animation:none!important;box-shadow:none!important;}
+}
