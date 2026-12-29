@@ -1,3 +1,1 @@
-// Paste the HTTPS /exec Web App URL from your Google Apps Script deployment here.
-// The URL is public by design; never put private spreadsheet URLs or keys here.
-window.BROBSON_WEB_APP_URL = "";
+window.BROBSON_WEB_APPURL = "https://script.google.com/macros/s/AKfycbyNLk4Fuwr-1SPL1MUimK9MMUILpNgvSm5VL1HJwbnDSAYXf15wEwhg8PXi4YaxYdr/exec";
