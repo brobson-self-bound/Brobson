@@ -1,0 +1,866 @@
+[
+  {
+    "tab": "Site Settings",
+    "key": "site_title",
+    "label": "Website title",
+    "value": "Brobson’s Self-Found",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "header_image",
+    "label": "Main banner image",
+    "value": "assets/SiteBanner.webp",
+    "type": "image",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "header_alt",
+    "label": "Banner accessibility text",
+    "value": "Self-Found World of Warcraft Forever: a long-term, self-found adventure to gather, craft, gear up and experience the game.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "squad_image",
+    "label": "Squad board image",
+    "value": "assets/Squad.webp",
+    "type": "image",
+    "note": "Maintain the existing five-slot layout for click targets."
+  },
+  {
+    "tab": "Site Settings",
+    "key": "dossier_image",
+    "label": "Original Bjorbson dossier",
+    "value": "assets/Bjorbson.webp",
+    "type": "image",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "nav_squad",
+    "label": "Squad navigation",
+    "value": "The Squad",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "nav_overview",
+    "label": "Overview navigation",
+    "value": "Series Overview",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "nav_rp",
+    "label": "Roleplay navigation",
+    "value": "Why RP?",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "nav_guild",
+    "label": "Guild navigation",
+    "value": "Guild",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "nav_resources",
+    "label": "Resources navigation",
+    "value": "Resources",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "footer",
+    "label": "Footer message",
+    "value": "Self-found, but not solo.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "twitch_label",
+    "label": "Twitch label",
+    "value": "Twitch",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "twitch_url",
+    "label": "Twitch URL",
+    "value": "https://www.twitch.tv/Brobson",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "youtube_label",
+    "label": "YouTube label",
+    "value": "YouTube",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Site Settings",
+    "key": "youtube_url",
+    "label": "YouTube URL",
+    "value": "https://www.youtube.com/Brobson",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "overview_art",
+    "label": "Overview artwork",
+    "value": "assets/SeriesOverview.webp",
+    "type": "image",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "overview_title",
+    "label": "Page title",
+    "value": "Series Overview",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "overview_subtitle",
+    "label": "Subtitle",
+    "value": "Self-found, but not solo.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "overview_intro",
+    "label": "Introduction",
+    "value": "Progress Alliance characters on the WoW Forever RPPvE server through farming, crafting, exploration and real progression.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "challenge_title",
+    "label": "Challenge heading",
+    "value": "The challenge",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "challenge_items",
+    "label": "Challenge bullet points",
+    "value": "Grouping for dungeons, raids and other content is welcome.\nNo player trading or Auction House usage.\nEach character is locked to two primary professions and contributes to raid and dungeon preparation.\nFollow the journey live on Twitch and through YouTube progress recaps.",
+    "type": "lines",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "inspiration_title",
+    "label": "Inspiration heading",
+    "value": "The inspiration",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "inspiration_body",
+    "label": "Inspiration paragraphs",
+    "value": "The ironman and self-found style strips back the usual MMO loop: gathering materials, crafting equipment and earning each upgrade through progression.\nInstead of focusing on market profit, this is a slower, more rewarding journey toward personally earned gear.\nThe goal is also to build a community: guilds, dungeon and battleground groups, and eventually a raid team. Everyone is welcome, even if they do not play self-found.",
+    "type": "lines",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rules_title",
+    "label": "Rules heading",
+    "value": "The rules",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rule_1_title",
+    "label": "Rule 1 heading",
+    "value": "No trading or Auction House",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rule_1_body",
+    "label": "Rule 1 details",
+    "value": "No player trades or Auction House use. Gear, consumables, enchants and materials must be farmed and crafted by Brobson’s own characters.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rule_2_title",
+    "label": "Rule 2 heading",
+    "value": "Legacy points allowed",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rule_2_body",
+    "label": "Rule 2 details",
+    "value": "Legacy Points earned prior to this series on the PvE server may be used from the start.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rule_3_title",
+    "label": "Rule 3 heading",
+    "value": "No getting carried",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rule_3_body",
+    "label": "Rule 3 details",
+    "value": "Max-level players should not trivialize content. Group with discretion to preserve the self-found spirit.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rule_4_title",
+    "label": "Rule 4 heading",
+    "value": "Flexibility",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rule_4_body",
+    "label": "Rule 4 details",
+    "value": "Unexpected situations will come up; the rules can be clarified or updated together as needed.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Why RP",
+    "key": "rp_title",
+    "label": "Page title",
+    "value": "Why RP?",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Why RP",
+    "key": "rp_art",
+    "label": "Roleplay illustration",
+    "value": "assets/WhyRP.webp",
+    "type": "image",
+    "note": ""
+  },
+  {
+    "tab": "Why RP",
+    "key": "rp_1_title",
+    "label": "Reason 1 title",
+    "value": "A new experience",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Why RP",
+    "key": "rp_1_body",
+    "label": "Reason 1 details",
+    "value": "Brobson has never really played on a roleplaying server and wants to give it a try.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Why RP",
+    "key": "rp_2_title",
+    "label": "Reason 2 title",
+    "value": "It fits the theme",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Why RP",
+    "key": "rp_2_body",
+    "label": "Reason 2 details",
+    "value": "A self-found warband gives every character a story and a shared journey.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Why RP",
+    "key": "rp_3_title",
+    "label": "Reason 3 title",
+    "value": "Character and worldbuilding",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Why RP",
+    "key": "rp_3_body",
+    "label": "Reason 3 details",
+    "value": "A less optimization-focused approach makes room for immersive stories and memorable character development.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "resource_art",
+    "label": "Resource artwork",
+    "value": "assets/ResourceLibrary.webp",
+    "type": "image",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "resource_title",
+    "label": "Page title",
+    "value": "Build Your Own Adventure",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "resource_intro",
+    "label": "Introduction",
+    "value": "Free tools to track your characters, build a website and follow the community.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "resource_tracker_title",
+    "label": "Starter heading",
+    "value": "Start with your own warband tracker",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "resource_tracker_body",
+    "label": "Starter explanation",
+    "value": "You do not need to be a programmer to start a self-found journey. Record your progress privately, share only what you choose, and build a public journal when you are ready.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "resource_roster_label",
+    "label": "Roster download label",
+    "value": "Download blank roster template",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "resource_starter_label",
+    "label": "Website starter label",
+    "value": "Download website starter",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "resource_disclaimer",
+    "label": "Template note",
+    "value": "Both downloads are blank community templates, not Brobson’s private spreadsheet or website administration.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_1_title",
+    "label": "Guide 1 heading",
+    "value": "Track your progress in Google Sheets",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_1_steps",
+    "label": "Guide 1 instructions",
+    "value": "Download the blank roster CSV above.\nOpen Google Sheets and create a spreadsheet.\nChoose File → Import → Upload. Select the CSV and insert it as a new sheet.\nRename the tab Roster. Add your character names, levels, gear and journal entries as you play.\nKeep sharing set to Restricted. Invite only people you want to edit or view your tracker.",
+    "type": "lines",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_1_note",
+    "label": "Guide 1 note",
+    "value": "For your own tracking, that is all you need. You can use the Google Sheets app on your phone, too.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_1_link_label",
+    "label": "Guide 1 link label",
+    "value": "Google Sheets help",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_1_link_url",
+    "label": "Guide 1 link URL",
+    "value": "https://support.google.com/docs/topic/9054603",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_2_title",
+    "label": "Guide 2 heading",
+    "value": "Create your own free website",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_2_steps",
+    "label": "Guide 2 instructions",
+    "value": "Download and extract the Website Starter ZIP above.\nCreate a free account at GitHub and create a new public repository, for example my-warband.\nUpload the extracted files (not the ZIP itself) and commit them.\nGo to Settings → Pages. Choose Deploy from a branch, select main and the root folder, then save.\nUse the site address shown by GitHub Pages to share your adventure.",
+    "type": "lines",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_2_note",
+    "label": "Guide 2 note",
+    "value": "The starter contains an independent example roster and a simple, editable fan-site design.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_2_link_label",
+    "label": "Guide 2 link label",
+    "value": "Official GitHub Pages guide",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_2_link_url",
+    "label": "Guide 2 link URL",
+    "value": "https://docs.github.com/en/pages/quickstart",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_3_title",
+    "label": "Guide 3 heading",
+    "value": "Update your website safely",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_3_steps",
+    "label": "Guide 3 instructions",
+    "value": "Keep your master Google Sheet private.\nMake a separate tab containing only character information you want visitors to see, with the same headers as the template.\nDownload that tab as CSV. Rename the exported file roster.csv.\nReplace roster.csv in your website’s GitHub repository and commit the change. Your published roster will display those updates.",
+    "type": "lines",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_3_note",
+    "label": "Guide 3 note",
+    "value": "Automatic syncing is possible using a private Google Apps Script and a restricted GitHub credential. Keep credentials out of public code and never publish your private spreadsheet just to automate updates.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_3_link_label",
+    "label": "Guide 3 link label",
+    "value": "Google Apps Script docs",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_3_link_url",
+    "label": "Guide 3 link URL",
+    "value": "https://developers.google.com/apps-script",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_4_title",
+    "label": "Guide 4 heading",
+    "value": "Make it your own",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_4_steps",
+    "label": "Guide 4 instructions",
+    "value": "Give your characters a backstory and a reason to adventure together.\nChoose your own rules, profession goals and milestones.\nAdd screenshots or artwork you have permission to share.\nUse HTML and CSS to personalize the colors, background and layout.",
+    "type": "lines",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_4_note",
+    "label": "Guide 4 note",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_4_link_label",
+    "label": "Guide 4 link label",
+    "value": "Learn HTML, CSS & JavaScript",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "res_4_link_url",
+    "label": "Guide 4 link URL",
+    "value": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "sheets_url",
+    "label": "Google Sheets URL",
+    "value": "https://sheets.google.com",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "github_url",
+    "label": "GitHub URL",
+    "value": "https://github.com/",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "editor_label",
+    "label": "Code editor label",
+    "value": "Free code editor",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "editor_url",
+    "label": "Code editor URL",
+    "value": "https://code.visualstudio.com/",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "official_heading",
+    "label": "Official resources heading",
+    "value": "WoW Forever resources",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "official_label",
+    "label": "Official site name",
+    "value": "World of Warcraft: Forever",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "official_desc",
+    "label": "Official site description",
+    "value": "Official Blizzard website — news, features and game information.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "official_url",
+    "label": "Official site URL",
+    "value": "https://worldofwarcraft.blizzard.com/en-us/forever",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "wowhead_label",
+    "label": "Community site name",
+    "value": "Wowhead: Forever",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "wowhead_desc",
+    "label": "Community site description",
+    "value": "Community database, guides and news.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "wowhead_url",
+    "label": "Community site URL",
+    "value": "https://www.wowhead.com/forever",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "follow_heading",
+    "label": "Social heading",
+    "value": "Follow Brobson",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "twitch_desc",
+    "label": "Twitch description",
+    "value": "Follow the self-found journey live.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Resources",
+    "key": "youtube_desc",
+    "label": "YouTube description",
+    "value": "Watch progress videos, recaps and other content.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_art",
+    "label": "Guild Hall artwork",
+    "value": "assets/GuildHall.webp",
+    "type": "image",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_title",
+    "label": "Guild page title",
+    "value": "The Guild Hall",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_tagline",
+    "label": "Guild tagline",
+    "value": "Self-found, but not solo",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_intro",
+    "label": "Public introduction",
+    "value": "Meet the guildies. Share your story. Find your next adventure.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_info_status",
+    "label": "Guild information visibility",
+    "value": "Coming soon",
+    "type": "status",
+    "note": "Select Published only when the guild name and information are ready."
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_soon_art",
+    "label": "Coming soon artwork",
+    "value": "assets/GuildComingSoon.webp",
+    "type": "image",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_soon_title",
+    "label": "Coming soon heading",
+    "value": "Guild information coming soon!",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_soon_body",
+    "label": "Coming soon message",
+    "value": "We’re getting the guild hall ready. Pull up a chair, share your character’s story and check back soon.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_name",
+    "label": "Guild name",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_realm",
+    "label": "Server / realm",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_faction",
+    "label": "Faction",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_leader",
+    "label": "Guild leader / officers (in-game names)",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_description",
+    "label": "About the guild",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_recruitment",
+    "label": "Recruitment status",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_requirements",
+    "label": "Membership requirements",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_rules",
+    "label": "Guild rules / code of conduct",
+    "value": "",
+    "type": "lines",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_activities",
+    "label": "Activities / events",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_schedule",
+    "label": "Usual play times / time zone",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_join",
+    "label": "How to join",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_contact",
+    "label": "In-game contact",
+    "value": "",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_discord",
+    "label": "Public Discord invite URL",
+    "value": "",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_website",
+    "label": "Guild website URL",
+    "value": "",
+    "type": "url",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_board_title",
+    "label": "Community board heading",
+    "value": "Meet the guild",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_board_intro",
+    "label": "Community board description",
+    "value": "Member profiles, milestones, group invitations and events.",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_form_title",
+    "label": "Submission form heading",
+    "value": "Add to the guild hall",
+    "type": "text",
+    "note": ""
+  },
+  {
+    "tab": "Guild Info",
+    "key": "guild_form_intro",
+    "label": "Submission form instructions",
+    "value": "Submit a character, backstory, milestone, group invitation or event for Brobson to review.",
+    "type": "text",
+    "note": ""
+  }
+]

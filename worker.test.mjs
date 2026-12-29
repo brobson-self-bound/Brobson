@@ -1,0 +1,52 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import fs from 'node:fs';
+import worker from '../worker/index.js';
+import fields from '../public/content-fields.json' with {type:'json'};
+const origin='https://example.workers.dev', key='test-only-not-production';
+function createDB(){
+ const sqlite=new DatabaseSync(':memory:');
+ for(const file of ['0000_guild.sql','0001_site_content.sql','0002_admin_access.sql'])sqlite.exec(fs.readFileSync(new URL('../migrations/'+file,import.meta.url),'utf8'));
+ function wrap(query,params=[]){return {bind(...p){return wrap(query,p)},async first(){return sqlite.prepare(query).get(...params)??null},async all(){return {results:sqlite.prepare(query).all(...params)}},async run(){return sqlite.prepare(query).run(...params)}}}
+ return {prepare:q=>wrap(q),batch:async arr=>{for(const p of arr)await p.run()}};
+}
+const sample={kind:'Character profile',name:'Test Dwarf',story:'Test story',level:10,consent:true};
+test('private signup, review, secure session, migration and site controls',async()=>{
+ const env={DB:createDB(),GUILD_SYNC_KEY:key,ASSETS:{fetch:async()=>new Response('asset')}};
+ const req=(path,{method='GET',body,auth=false,cookie,otherOrigin}={})=>worker.fetch(new Request(origin+path,{method,headers:{...(method==='POST'?{'Origin':otherOrigin||origin,'Content-Type':'application/json'}:{}),...(auth?{Authorization:'Bearer '+key}:{}),...(cookie?{Cookie:cookie}:{})},...(body!==undefined?{body:JSON.stringify(body)}:{})}),env);
+ assert.equal((await req('/')).status,200);
+ assert.equal((await req('/api/guild/admin/entries')).status,401);
+ assert.equal((await req('/api/guild/admin/link',{method:'POST',body:{}})).status,401);
+ assert.equal((await req('/api/guild/submit',{method:'POST',body:sample})).status,201);
+ assert.equal((await (await req('/api/guild/entries')).json()).entries.length,0);
+ const privateEntries=(await (await req('/api/guild/admin/entries',{auth:true})).json()).entries;
+ assert.equal(privateEntries.length,1);
+ const {url}=await (await req('/api/guild/admin/link',{method:'POST',auth:true,body:{}})).json();
+ const token=url.split('/').at(-1);
+ assert.match(token,/^[a-f0-9]{64}$/);
+ assert.equal((await req('/api/guild/admin/consume',{method:'POST',body:{token},otherOrigin:'https://bad.example'})).status,403);
+ const login=await req('/api/guild/admin/consume',{method:'POST',body:{token}});
+ assert.equal(login.status,200);const cookie=login.headers.get('set-cookie').split(';')[0];
+ assert.match(login.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Strict/);
+ assert.equal((await req('/api/guild/admin/consume',{method:'POST',body:{token}})).status,401);
+ assert.equal((await (await req('/api/guild/session',{cookie})).json()).admin,true);
+ assert.equal((await req('/api/guild/admin/status',{method:'POST',body:{id:privateEntries[0].id,status:'Approved'},cookie})).status,200);
+ assert.equal((await (await req('/api/guild/entries')).json()).entries.length,1);
+ assert.equal((await req('/api/guild/admin/key',{cookie})).status,404);
+ assert.equal((await req('/api/guild/admin/logout',{method:'POST',body:{},cookie})).status,200);
+ assert.equal((await req('/api/guild/admin/entries',{cookie})).status,401);
+ const cfg={fields:Object.fromEntries(fields.map(f=>[f.key,f.value])),characters:[null,null,null,null,null]};
+ cfg.fields.guild_name='Private draft'; cfg.fields.guild_info_status='Coming soon';
+ assert.equal((await req('/api/site/config',{method:'POST',body:cfg})).status,401);
+ assert.equal((await req('/api/site/config',{method:'POST',body:cfg,auth:true})).status,200);
+ assert.equal((await (await req('/api/site/config')).json()).config.fields.guild_name,undefined);
+ cfg.fields.guild_info_status='Published';
+ assert.equal((await req('/api/site/config',{method:'POST',body:cfg,auth:true})).status,200);
+ assert.equal((await (await req('/api/site/config')).json()).config.fields.guild_name,'Private draft');
+ const migrated={...privateEntries[0],id:'old-record',status:'Hidden'};
+ assert.equal((await req('/api/guild/admin/import',{method:'POST',auth:true,body:{entries:[migrated]}})).status,200);
+ assert.equal((await req('/api/guild/admin/import',{method:'POST',auth:true,body:{entries:[migrated]}})).status,200);
+ assert.equal((await (await req('/api/guild/admin/export',{auth:true})).json()).entries.length,2);
+ assert.equal((await (await req('/api/guild/entries')).json()).entries.length,1);
+});
