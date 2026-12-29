@@ -1,0 +1,23 @@
+BROBSON — ANIMATION AND DOWNLOAD REPAIR
+The public website was checked: all six animated/still portrait frames,
+ChallengeGuide.webp, and Self-Found-Warband-Tracker.xlsx are already in the
+repository ROOT, not in the subfolders originally expected by the website.
+This patch corrects those paths and caches; it does not change the sheet or endpoint.
+
+1. Open https://github.com/brobson-self-found/Brobson
+2. Download/extract this ZIP. Upload ONLY app.js, index.html, style.css,
+   living-bars.js into the repository root (same place as existing index.html).
+   Replace existing copies. Do not upload this instructions file.
+3. Commit changes. Wait for the Pages deployment to finish.
+4. Open https://brobson-self-found.github.io/Brobson/#character/0
+   Press Ctrl+F5 on Windows to refresh.
+5. The Holy Light frame should animate, unless reduced motion or Disabled is selected.
+   Progress fills remain accurate: 1/300 is tiny; now the metal rim also has a
+   moving glint, independent of actual skill progress.
+6. Check Series Overview (rules art) and Resources (XLSX download).
+   This fixes the link to the existing tracker at the repository root.
+   To use the new v2 tracker, upload it there as Self-Found-Warband-Tracker.xlsx.
+
+No need to change Google Sheets, Apps Script, site-config.js, private data,
+or deployment addresses. The older illustrated dossier at the top is a
+static artwork; the current character progression section below is animated.

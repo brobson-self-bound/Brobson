@@ -43,6 +43,10 @@ function render(c,th,value,t){
  rr(c,x,y,w,h,6);c.fillStyle=grad(c,0,y,0,y+h,[[0,'#070c11'],[.52,'#111a20'],[1,'#1b2428']]);c.fill();
  // empty bar engraving
  c.save();rr(c,x,y,w,h,6);c.clip();for(let xx=x+5;xx<x+w;xx+=16){line(c,[[xx,y+h],[xx+17,y]],'#ffffff08',1)}c.restore();
+ // A moving glint along the metal rim keeps low-level bars visibly alive.
+ // This is separate from the filled area and never changes the actual progress.
+ const rimX=x+((t+.17)%1)*w, rim=grad(c,rimX-45,0,rimX+45,0,[[0,'#ffffff00'],[.5,th.c+'bd'],[1,'#ffffff00']]);
+ c.save();rr(c,x-4,y-4,w+8,h+8,9);c.clip();c.fillStyle=rim;c.fillRect(rimX-45,y-4,90,3);c.fillRect(rimX-45,y+h+1,90,3);c.restore();
  // progress is clipped at actual value
  if(pct>0){c.save();rr(c,x,y,w,h,6);c.clip();c.beginPath();c.rect(x,y,w*pct,h);c.clip();
  c.fillStyle=grad(c,0,y,0,y+h,[[0,th.dark],[.18,th.a],[.52,th.b],[1,th.dark]]);c.fillRect(x,y,w*pct,h);
@@ -95,7 +99,7 @@ function drawEntry(entry,t){
  }else render(ctx,th,value,t);
 }
 function paint(t,visibleOnly=false){
- for(const item of active){if(!visibleOnly||item.canvas.getClientRects().length)drawEntry(item,t);}
+ for(const item of active){if(!visibleOnly||item.canvas.getClientRects().length)drawEntry(item,item.still?0:t);}
 }
 function loop(now){
  if(now-lastTime>=42){lastTime=now;paint((now/2500)%1,true);}
@@ -104,7 +108,7 @@ function loop(now){
 function stop(){if(frameId)cancelAnimationFrame(frameId);frameId=0;}
 function resume(){
  stop();if(!active.length)return;
- paint(0);if(!media.matches&&!document.hidden){lastTime=-Infinity;frameId=requestAnimationFrame(loop);}
+ paint(0);if(!media.matches&&!document.hidden&&active.some(x=>!x.still)){lastTime=-Infinity;frameId=requestAnimationFrame(loop);}
 }
 function mount(root){
  stop();active=[];
@@ -115,7 +119,7 @@ function mount(root){
   const canvas=el.querySelector('canvas'),ctx=canvas&&canvas.getContext('2d');
   if(!ctx)return;
   const th={...themeFor(el.dataset.label,el.dataset.theme),title:el.dataset.label,max};
-  const entry={ctx,canvas,th,value:Math.max(0,Math.min(value,max)),compact:el.classList.contains('compact-progress')};
+  const entry={ctx,canvas,th,value:Math.max(0,Math.min(value,max)),compact:el.classList.contains('compact-progress'),still:el.dataset.static==='true'};
   try {drawEntry(entry,0);el.classList.add('living-ready');active.push(entry);}catch(err){console.warn('Progress effect unavailable',err);}
  });
  resume();

@@ -206,3 +206,9 @@
 .original-guide{margin:18px 0;padding:0;overflow:hidden;border:1px solid #b38b46;border-radius:10px;background:#111e2c}
 .original-guide img{margin:0;border:0;width:100%;height:auto}
 @media(max-width:760px){.profile-art.living-portrait{max-width:250px;margin:auto}.mobile-roster .roster-text-link>.mobile-professions{grid-column:1/-1}.mobile-roster .roster-text-link>span[aria-hidden]{grid-column:2;grid-row:1/3}}
+
+.living-portrait .static-frame{height:100%;width:100%;object-fit:contain}
+.living-portrait.standard-frame .character-photo{border:3px solid #d6af58;border-radius:50%;clip-path:none;inset:8%}
+.profession-group{color:#d6af58;margin:1rem 0 .4rem;font-size:1rem}
+
+.living-portrait .portrait-frame[hidden]{display:none!important}
