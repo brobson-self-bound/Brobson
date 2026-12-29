@@ -50,14 +50,14 @@ function bindArtworkFallback(root){
 }
 const miniProfessions = c => (c.professions||[]).length?'<div class="slot-professions">'+(c.professions||[]).filter(p=>!p.secondary).slice(0,2).map(p=>livingProgress(p.name,p.value,p.max,true,'',c.animations)).join('')+'</div>':'<small>Professions TBD</small>';
 function squad(){
-  const count = data.characters.filter(Boolean).length;
-  const slots = data.characters.map((c,i)=>{
-    const replace = i===0 || (i!==0 && c);
-    const label = c ? c.name+' — '+c.class+', level '+c.level : 'Character '+(i+1)+' — Not yet revealed';
-    return '<a class="squad-hotspot slot-'+(i+1)+(replace?' replacement':'')+(c?' revealed':'')+'" href="#character/'+i+'" aria-label="'+e(label)+'" title="'+e(label)+'">'+(replace ? (c ? portrait(c)+'<div class="slot-details"><strong>'+e(c.name)+'</strong><span class="slot-sub">'+e(c.class)+' · Level '+e(c.level)+'</span>'+miniProfessions(c)+'</div><span class="slot-arrow" aria-hidden="true">›</span>' : '<span class="slot-details"><strong>Character 1</strong><small>Not yet revealed</small></span>') : '')+'</a>';
-  }).join('');
-  const accessible = data.characters.map((c,i)=>'<a href="#character/'+i+'" class="roster-text-link"><span>'+e(c?c.name:'Character '+(i+1))+'</span><small>'+e(c?c.class+' · Level '+c.level:'Not yet revealed')+'</small><span aria-hidden="true">›</span>'+(c?'<div class="mobile-professions">'+miniProfessions(c)+'</div>':'')+'</a>').join('');
-  return '<section aria-label="The Squad"><div class="art-context"><h1 class="sr-only">The Squad</h1><span>'+count+' of 5 characters revealed</span><span>Select a character to open their profile.</span></div><div class="squad-board"><img src="'+curl('squad_image','assets/Squad.webp')+'" class="squad-art" alt="The Squad illustrated roster, with five clickable character positions">'+slots+'</div><div class="mobile-roster" aria-label="Character links">'+accessible+'</div></section>';
+ const count=data.characters.filter(Boolean).length;
+ const slots=data.characters.map((c,i)=>{
+  const label=c?c.name+' — '+(c.class||'')+', level '+(c.level??'—'):'Character '+(i+1)+' — Not yet revealed';
+  const orb=c?portrait(c):'<span class="squad-silhouette" aria-hidden="true"></span>';
+  return '<a class="squad-roster-card '+(c?'is-revealed':'is-unrevealed')+(c?.animations===false?' no-motion':'')+'" href="#character/'+i+'" aria-label="'+e(label)+'"><div class="squad-avatar-wrap"><div class="squad-avatar-orb">'+orb+'<span class="squad-avatar-rim" aria-hidden="true"></span></div><span class="squad-badge squad-number" aria-hidden="true">'+(i+1)+'</span>'+(c?'<span class="squad-badge squad-faction" title="Alliance series" aria-hidden="true"></span>':'')+'</div><div class="squad-card-info">'+(c?'<strong class="squad-name">'+e(c.name)+'</strong><span class="squad-character-meta">'+e(c.class||'')+' · Level '+e(c.level??'—')+'</span>'+miniProfessions(c):'<strong class="squad-name">Character '+(i+1)+'</strong><span class="squad-character-meta">Not yet revealed</span><div class="squad-empty-skills" aria-hidden="true"><i></i><i></i></div>')+'</div><span class="squad-card-chevron" aria-hidden="true">›</span></a>';
+ }).join('');
+ const art=curl('squad_image','assets/Squad.webp');
+ return '<section aria-label="The Squad"><div class="art-context"><span>'+count+' of 5 characters revealed</span><span>Select a character to open their profile.</span></div><div class="squad-roster-board" style="--squad-art:url(&quot;'+art+'&quot;)"><div class="squad-roster-heading"><div class="squad-logo-crop" aria-hidden="true"></div><h1 class="squad-title-crop"><span class="sr-only">The Squad</span></h1></div><div class="squad-roster-parchment"><div class="squad-roster-list">'+slots+'</div></div></div></section>';
 }
 function communityCTA(){return `<section class="join-community"><div><h2>${ct('community_cta_title')}</h2><p>${ct('community_cta_text')}</p></div><div class="actions"><a class="button primary" data-analytics="click_start" href="${curl('community_cta_url','https://worldofwarcraft.blizzard.com/en-us/forever')}" target="_blank" rel="noopener">${ct('community_cta_label')}</a><a class="button" href="#guild">Meet the community</a></div></section>`;}
 function rules(){

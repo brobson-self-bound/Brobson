@@ -272,23 +272,23 @@
   50% { box-shadow:0 0 0 1px #b88332,0 0 9px #f3c7616b; }
 }
 :where(.header-frame,.overview-hero,.illustrated-hero,.guild-hero,
-       .original-guide,.squad-board,.join-community,main .panel) {
+       .original-guide,.squad-board,.squad-roster-board,.join-community,main .panel) {
   --brobson-rim:3px;
   --brobson-speed:15s;
   position:relative;
 }
 /* Heavier forged edge for the big illustrations Jenny pointed out. */
 .header-frame,.overview-hero,.illustrated-hero,.guild-hero {
-  --brobson-rim:6px;
-  --brobson-speed:12s;
+  --brobson-rim:7px;
+  --brobson-speed:9s;
 }
-.original-guide,.squad-board,.join-community {
-  --brobson-rim:4px;
-  --brobson-speed:17s;
+.original-guide,.squad-board,.squad-roster-board,.join-community {
+  --brobson-rim:5px;
+  --brobson-speed:12s;
 }
 @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)) {
   :where(.header-frame,.overview-hero,.illustrated-hero,.guild-hero,
-         .original-guide,.squad-board,.join-community,main .panel)::after {
+         .original-guide,.squad-board,.squad-roster-board,.join-community,main .panel)::after {
     content:"";
     position:absolute;
     inset:0;
@@ -300,10 +300,10 @@
     /* Warm bronze shadows, burnished gold rails, and narrow traveling glints. */
     background:conic-gradient(from var(--brobson-gold-angle),
       #8d571f 0deg,#d5a446 18deg,#edc873 42deg,
-      #fff2b8 53deg,#f7db87 58deg,#b27c2e 75deg,
+      #fff0ae 49deg,#fffce4 54deg,#fff1b7 60deg,#d89b38 73deg,
       #9a6229 114deg,#e5b95d 153deg,#f8d989 170deg,
       #d1a149 198deg,#a36a2a 239deg,#c49339 273deg,
-      #ffe4a2 304deg,#f7ce73 312deg,#956025 342deg,#8d571f 360deg);
+      #ffcc69 293deg,#fff9d9 303deg,#fff5bc 309deg,#e5a942 320deg,#956025 342deg,#8d571f 360deg);
     box-shadow:inset 0 0 0 1px #75461f,inset 0 0 0 2px #ffebba67;
     -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
     -webkit-mask-composite:xor;
@@ -324,18 +324,163 @@
 .image-page > img.artwork { border:3px solid #c99b43; }
 @media(max-width:600px) {
   .header-frame,.overview-hero,.illustrated-hero,.guild-hero { --brobson-rim:4px; }
-  .original-guide,.squad-board,.join-community { --brobson-rim:3px; }
+  .original-guide,.squad-board,.squad-roster-board,.join-community { --brobson-rim:3px; }
   main .panel { --brobson-rim:2px; }
 }
 @media(prefers-reduced-motion:reduce) {
   :where(.header-frame,.overview-hero,.illustrated-hero,.guild-hero,
-         .original-guide,.squad-board,.join-community,main .panel)::after,
+         .original-guide,.squad-board,.squad-roster-board,.join-community,main .panel)::after,
   :where(.themed-guide > img.artwork,.guild-coming > img.artwork,.image-page > img.artwork) {
     animation:none!important;
   }
 }
 @media print {
   :where(.header-frame,.overview-hero,.illustrated-hero,.guild-hero,
-         .original-guide,.squad-board,.join-community,main .panel)::after { display:none!important;animation:none!important; }
+         .original-guide,.squad-board,.squad-roster-board,.join-community,main .panel)::after { display:none!important;animation:none!important; }
   :where(.themed-guide > img.artwork,.guild-coming > img.artwork,.image-page > img.artwork) {animation:none!important;box-shadow:none!important;}
 }
+
+/* The Squad v6: actual independent roster rows, not overlays on baked character
+   pictures. The supplied illustration is still used for the title, crest and
+   blank parchment. Every portrait keeps its own geometry. */
+.squad-roster-board{
+  border:2px solid #a97833;border-radius:12px;
+  background:radial-gradient(ellipse at 50% 20%,#172d49,#09131e 85%);
+  box-shadow:0 12px 34px #0009;
+  padding:clamp(10px,1.5vw,20px);overflow:hidden;
+}
+.squad-roster-heading{
+  display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr) minmax(0,.16fr);
+  align-items:center;gap:1%;
+  max-width:100%;margin:0 auto clamp(6px,1.1vw,14px);
+}
+.squad-logo-crop{
+  width:100%;aspect-ratio:372/185;
+  background-image:var(--squad-art);background-size:412.903% auto;
+  background-position:2.58% 0%;background-repeat:no-repeat;
+}
+.squad-title-crop{
+  width:100%;aspect-ratio:789/228;margin:0;
+  background-image:var(--squad-art);background-size:194.677% auto;
+  background-position:50.60% 0%;background-repeat:no-repeat;
+  clip-path:polygon(0 0,100% 0,100% 100%,13.4% 100%,13.4% 87%,0 87%);
+}
+.squad-roster-parchment{
+  position:relative;border-radius:9px;border:3px solid #a87732;
+  box-shadow:inset 0 0 0 2px #f1d391,inset 0 0 20px #69401b57,0 2px 9px #0005;
+  background-color:#e7c893;
+  background-image:linear-gradient(105deg,#f3dca3a0,#e9c88ba8 55%,#f4dfb4a6),var(--squad-art);
+  background-size:100% 100%,600% auto;
+  background-position:center,92% 72%;background-repeat:no-repeat;
+  padding:clamp(16px,3.1vw,34px) clamp(15px,4vw,48px);
+}
+.squad-roster-list{
+  --orb-size:clamp(92px,11.1vw,124px);
+  display:flex;flex-direction:column;gap:clamp(14px,1.8vw,23px);
+  width:min(100%,760px);margin:auto;
+}
+.squad-roster-card{
+  display:grid;grid-template-columns:var(--orb-size) minmax(0,1fr) 20px;
+  column-gap:clamp(11px,1.7vw,23px);align-items:center;
+  min-height:var(--orb-size);position:relative;
+  padding:0 18px 0 0;isolation:isolate;color:#fce6ba;text-decoration:none;
+  transform-origin:center;transition:transform .2s ease,filter .2s ease;
+}
+.squad-roster-card::before{
+  content:"";position:absolute;left:calc(var(--orb-size) * .67);right:0;top:9%;bottom:9%;
+  border-radius:9px 23px 23px 9px;
+  background:linear-gradient(115deg,#1d3b5b,#112033 82%);
+  border:2px solid #c0964f;box-shadow:inset 0 0 0 1px #3e2919,inset 0 0 0 3px #eac67539,0 3px 6px #3b250b69;
+  z-index:-1;
+}
+.squad-roster-card.is-unrevealed::before{background:linear-gradient(110deg,#223141,#11191f)}
+.squad-roster-card:hover,.squad-roster-card:focus-visible{
+  transform:translateY(-3px) scale(1.025);filter:drop-shadow(0 6px 6px #62451180);
+  z-index:3;text-decoration:none;
+}
+.squad-roster-card:focus-visible{outline:3px solid #fff1b1;outline-offset:3px;border-radius:10px}
+.squad-avatar-wrap{width:var(--orb-size);height:var(--orb-size);position:relative;flex:none}
+.squad-avatar-orb{
+  width:100%;height:100%;border-radius:50%;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,#4b6481,#142235 70%);
+  box-shadow:0 0 0 1px #583912,0 3px 6px #2e1b1b77;
+  isolation:isolate;
+}
+.squad-avatar-orb .living-portrait{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;border:0;overflow:hidden}
+.squad-avatar-orb .living-portrait .character-photo{
+  inset:3%;clip-path:circle(50%);border-radius:50%;
+}
+.squad-avatar-orb .living-portrait .character-photo.face-crop{
+  background-size:591% auto;background-position:14.9% 9.2%;
+}
+.squad-avatar-orb .living-portrait .portrait-frame{
+  /* Existing transparent animation is clipped inside the smooth circular rim. */
+  inset:-4%;width:108%;height:108%;border-radius:50%;overflow:hidden;
+}
+.squad-avatar-orb .living-portrait .portrait-frame img{width:100%;height:100%;object-fit:contain}
+.squad-avatar-orb .living-portrait.standard-frame .character-photo{border:0}
+.squad-avatar-rim{
+  position:absolute;inset:0;border-radius:50%;z-index:5;pointer-events:none;
+  border:3px solid #ddb051;box-shadow:inset 0 0 0 1px #6d461c,0 0 0 1px #61441b;
+}
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+ .squad-avatar-rim{border:0;padding:5px;
+  background:conic-gradient(from var(--brobson-gold-angle),#80501e,#d9a547 42deg,#fff3ba 80deg,#b97d31 134deg,#8f5a22 190deg,#ffd980 255deg,#fff7ca 285deg,#80501e);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+  animation:brobson-gold-sweep 9s linear infinite;
+ }
+ .is-unrevealed .squad-avatar-rim,.no-motion .squad-avatar-rim{animation:none}
+}
+.squad-silhouette{position:absolute;inset:0;display:block;overflow:hidden;border-radius:50%}
+.squad-silhouette::before{content:"";position:absolute;width:35%;height:39%;left:32.5%;top:18%;background:#0c1721;border-radius:48% 48% 44% 44%}
+.squad-silhouette::after{content:"";position:absolute;width:73%;height:49%;left:13.5%;bottom:-5%;background:#0c1721;border-radius:48% 48% 0 0}
+.squad-badge{
+  position:absolute;width:23%;aspect-ratio:1;display:grid;place-items:center;
+  border:1.5px solid #d8ae52;border-radius:50%;background:#102034;
+  box-shadow:0 1px 3px #291b0bc0;z-index:7;color:#ffe19a;
+}
+.squad-number{left:-1%;bottom:3%;font:bold clamp(11px,1.3vw,16px)/1 Georgia,serif}
+.squad-faction{
+  left:-7%;bottom:25%;
+  background-color:#17335b;background-image:var(--squad-art);
+  background-size:2133.333% auto;background-position:17.08% 33.93%;background-repeat:no-repeat;
+}
+.squad-card-info{min-width:0;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.squad-name{font:700 clamp(16px,2.1vw,25px)/1.12 Georgia,serif;color:#ffe3a4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.squad-character-meta{font:600 clamp(11px,1.15vw,14px)/1.1 system-ui,sans-serif;color:#ebbcdf}
+.is-unrevealed .squad-character-meta{color:#9ca9b6}
+.squad-roster-card .slot-professions{gap:3px;width:min(100%,390px);margin-top:2px}
+.squad-roster-card .compact-progress.living-ready{
+ display:grid;grid-template-columns:minmax(72px,1.05fr) minmax(44px,1fr) 54px;
+ gap:6px;align-items:center;
+}
+.squad-roster-card .compact-progress.living-ready .compact-label{display:contents}
+.squad-roster-card .compact-label>span:first-child{grid-column:1;grid-row:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.squad-roster-card .compact-label>span:last-child{grid-column:3;grid-row:1;text-align:right}
+.squad-roster-card .compact-label>span{font:600 clamp(10px,1.05vw,13px)/1.15 system-ui,sans-serif;color:#f2dfba}
+.squad-roster-card .compact-progress .living-canvas{grid-column:2;grid-row:1;height:9px;width:100%;object-fit:fill}
+.squad-roster-card .compact-missing{margin:0;font-size:12px}
+.squad-card-chevron{font-size:24px;color:#e4b866;text-align:right}
+.squad-empty-skills{display:grid;gap:5px;width:min(56%,215px);margin-top:4px}
+.squad-empty-skills i{height:5px;border-radius:5px;border:1px solid #6f7f8c;background:#101b25}
+@media(max-width:620px){
+ .squad-roster-heading{grid-template-columns:.42fr 1fr;gap:1%}
+ .squad-roster-parchment{padding:14px 12px 18px;background-image:radial-gradient(ellipse at 50% 15%,#f4dfa9,#d4ab6c)}
+ .squad-roster-list{--orb-size:clamp(64px,19vw,90px);gap:13px}
+ .squad-roster-card{column-gap:9px;grid-template-columns:var(--orb-size) minmax(0,1fr) 10px;padding-right:8px;min-height:calc(var(--orb-size) + 9px)}
+ .squad-roster-card::before{top:0;bottom:0;left:calc(var(--orb-size)*.55)}
+ .squad-name{font-size:clamp(13px,3.5vw,18px)}
+ .squad-character-meta{font-size:10px}
+ .squad-roster-card .compact-progress.living-ready{grid-template-columns:minmax(47px,1.1fr) minmax(16px,.8fr) 38px;gap:3px}
+ .squad-roster-card .compact-label>span{font-size:9px}
+ .squad-roster-card .compact-progress .living-canvas{height:6px}
+ .squad-card-chevron{font-size:18px}
+ .squad-number{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .squad-roster-card{transition:none}
+ .squad-roster-card:hover,.squad-roster-card:focus-visible{transform:none}
+ .squad-avatar-rim{animation:none!important}
+}
+@media print{.squad-avatar-rim{animation:none!important}}
