@@ -1,50 +1,38 @@
-# Brobson's Self-Found — independent website
+# Brobson — GitHub Pages
 
-The same illustrated website, character roster, guild hall, overview, Why RP and resource pages, with a Cloudflare Worker and D1 database. All artwork is included. No account credentials, private spreadsheet, sync key, or private community submissions are included. The public site is hosted by Cloudflare; GitHub owns the source and version history. GitHub Pages alone cannot run this backend.
+A static site, with the original themed artwork, plus a separate Google Apps Script web app. No Cloudflare or paid host needed.
 
-## 1 — Put this project in your GitHub account
+## 1. Create the public website
+- Keep the Google workbook **Restricted** and share edit access only with the authorized Google accounts.
+- Use a clean **public** GitHub repository. If your existing Brobson repository has only public website code and no secret/private history, you can use it. Otherwise, create a separate new public repository.
+- Extract this ZIP, then upload the files and folders inside Brobson-Pages to the repository root (index.html must be at the root).
+- GitHub repository Settings → Pages → Source: Deploy from a branch → main → / (root) → Save.
+- The GitHub Pages URL is listed on that settings screen.
 
-1. Create a **private** repository named `brobson-self-found` at https://github.com/new.
-2. Extract the ZIP. Use GitHub **Add file > Upload files** and drag the **contents** of the extracted folder, including the folders, not the ZIP. At the repo root you should see `public/`, `worker/`, `migrations/`, `tests/`, `package.json`, `wrangler.toml`, and this README.
-3. Commit to the main branch. If using GitHub Desktop, clone your repo, copy the files, commit, and push.
+The artwork and default content work before the spreadsheet connection. The guild submission form is disabled until configured.
 
-## 2 — Set up Cloudflare on your own free account
+## 2. Connect the existing, decorated Google workbook
+No need to recreate or import another spreadsheet. Keep its current art, tabs and data.
+- If the existing hosted site has submissions, use its old Apps Script menu to pull new submissions before replacing that script. Keep a backup of the current Apps Script first.
+- In the spreadsheet menu, Extensions → Apps Script. Replace the old Code.gs content with the entire contents of setup/GuildPages.gs. Save.
+- Return to the sheet, reload, then choose Website control → Connect this private workbook. Authorize the script when Google asks. This creates a hidden public-data-only snapshot tab, not a public spreadsheet. Don't manually edit this tab.
+- Apps Script → Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone (anonymous visitors need this to submit). Deploy. Copy the web app address ending in /exec. This exposes only the controlled public endpoint; it does not grant access to the spreadsheet itself.
+- In GitHub, edit site-config.js, place the /exec URL between the quotes, and commit. The URL is intentionally public; it is not a password. Do not upload the private spreadsheet, private accounts' details, old sync keys, or credentials.
+- Wait for Pages to redeploy. Visit the public URL in an incognito window.
 
-1. Log into https://dash.cloudflare.com/ and choose Workers & Pages / D1. Create a D1 database called `brobson-self-found`.
-2. In GitHub edit `wrangler.toml`; replace `REPLACE-WITH-YOUR-D1-DATABASE-ID` with the database ID shown in Cloudflare. Do not enter secrets in this file.
-3. In the Cloudflare dashboard, create a Worker by importing your Git repository. Select your private GitHub repo, root directory (the repo root), no framework build command, and deploy command `npx wrangler d1 migrations apply brobson-self-found --remote && npx wrangler deploy`. Applying migrations before deploy requires the build's API token to have D1 edit permission. If the build token cannot apply migrations, run them from an authenticated local terminal as described below, then use `npx wrangler deploy` as the Git deployment command.
-4. Alternatively, from an authenticated computer with Node.js and npm installed, run:
-   ```
-   npm install
-   npx wrangler login
-   npx wrangler d1 migrations apply brobson-self-found --remote
-   npx wrangler deploy
-   ```
-5. In Cloudflare Worker > Settings > Variables and Secrets, add a **Secret** named `GUILD_SYNC_KEY`. Use a newly generated, high-entropy random string (at least 32 random characters) from a password manager. Keep it private. CLI alternative: `npx wrangler secret put GUILD_SYNC_KEY` (interactive input).
-6. Check the assigned HTTPS workers.dev link. Open /#squad and /#guild. The public board should load even though it starts empty. Do not disconnect the old project yet.
+## 3. Everyday edits
+- Edit Roster, Site Settings, Series Overview, Why RP, Resources, and Guild Info. Then choose Website control → Publish website content and roster.
+- Guild Info: choose Coming soon until ready. Enter all guild details, then choose Published and publish the content.
+- Public guild submissions arrive directly in Guild Submissions as Pending. Only authorized spreadsheet editors can see them or change approval statuses.
+- Choose Approved on a row and use Website control → Publish guild changes. To remove a post mark Hidden or Rejected, then publish again. Guild tab supports manually authored posts too.
+- Website control → Publish website and guild changes publishes both at once.
+- Do not change field keys or move the header row; the menu can freeze headers and warn on edits to keys.
 
-## 3 — Connect the existing private Google Sheet after the new site is ready
+## 4. Test before sharing
+- Check the existing roster, images, and all pages.
+- Visitor: submit a test guild profile. A new tab confirms whether it has been saved.
+- Administrator: confirm the entry is Pending and absent from the public site. Approve it, publish guild changes, refresh the public site and verify it appears. Hide it, publish again, and verify it disappears.
+- Verify the Sheet itself is NOT accessible in incognito. Don't enter confidential information into website-facing fields. Approved posts are public.
+- The Apps Script intake has simple limits and a honeypot, not a full moderation/spam defense. Google and GitHub may enforce their service quotas. The GitHub Pages version was checked locally against a mock of the actual workbook; live Google permissions and deployment must still be tested.
 
-1. Verify that the sheet's General access is Restricted and only trusted editors are invited. Editors of the bound script can access its script properties, so grant editor access only to admins. Do not share the sheet or its contents in GitHub.
-2. In its existing Apps Script Project Settings > Script Properties, temporarily copy the old `GUILD_SYNC_KEY` value to a new property `OLD_GUILD_SYNC_KEY`. Then replace `GUILD_SYNC_KEY` with your new Cloudflare secret and create `SITE_URL` with the new HTTPS workers.dev origin (no paths).
-3. Replace the script in Code.gs with the complete `public/resources/GuildSync.gs` from this repo. Save and refresh the Google Sheet. Existing installed intake triggers may begin using the NEW site as soon as the code/properties are changed; do this during a brief maintenance window.
-4. In the Website control menu, choose **Import previous site submissions**. This copies existing entries (including pending/rejected/hidden) from the old site's authenticated review endpoint, preserving IDs and statuses. The old endpoint returns at most 1,000 rows. If it reaches that cap, the import halts and a complete backup must be arranged. This import is safe to repeat, but it does not overwrite rows already imported. The new database does not contain old data until this step.
-5. Reconcile old site and sheet review statuses. Publish website content and roster; then publish guild changes after checking all imported statuses. Enable automatic intake (5 minutes). Approvals stay private until published. Do not add private personal data to public content or approved entries.
-6. Test privately: submit a clearly labeled test character on the new guild page, pull entries, check it stays hidden while Pending, approve and publish, check the public board, then set Hidden and publish again. Change one roster field and publish; verify the public character page reflects it. Test reopening the site in a signed-out browser, where admin records must be inaccessible.
-7. Once all tests pass, do a last reconciliation/import while the original site is still available, remove OLD_GUILD_SYNC_KEY, and distribute the new site URL. Retain old site until you're confident no submissions are missing. If necessary, repeat migration during the final cutover.
-
-## 4 — Private admin access
-
-The new site's admin screen keeps the existing review UI but replaces ChatGPT-specific sign-in. Authenticated access to the Restricted Google Sheet is the admin identity boundary. In your sheet choose **Website control > Open private guild admin**. Click the link in its dialog within two minutes. The link is single-use and authenticates a one-hour browser session. It does not expose your permanent sync key. Anyone with the sheet's editor access (or its private script key) must be treated as an authorized admin. Never distribute a one-time link to someone else. You can also do all approval and rejection work directly in the Google Sheet.
-
-## Local testing and backups
-
-`npm test` runs the included Node 24+ test against an SQLite implementation of the D1 API. The test covers no unauthenticated access, pending/approved visibility, one-use links and sessions, logout, private site configuration, and idempotent import. It is not a live Cloudflare test.
-
-Database backups can be exported locally using Cloudflare Wrangler or the authenticated `/api/guild/admin/export` endpoint. Treat those exports as private, never as public site assets or GitHub files. The old ChatGPT site is not modified by this migration package.
-
-Official documentation:
-- https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
-- https://developers.cloudflare.com/workers/ci-cd/builds/configuration/
-- https://developers.cloudflare.com/d1/reference/migrations/
-- https://developers.cloudflare.com/workers/configuration/secrets/
+No changes are made to the existing ChatGPT-hosted website by uploading this ZIP, but replacing its old Apps Script ends its polling connection to the private workbook. Any later submissions on an old hosted version would not enter this new queue. Retire the old link when the new site is tested.

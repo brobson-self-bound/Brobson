@@ -45,7 +45,7 @@ function applyHeader(){
 function render(scroll=true){
  let route=location.hash.slice(1)||'squad', html;
  if(route==='guild')html=window.Guild.page();
- else if(route==='guild-admin'||/^guild-admin\/[a-f0-9]{64}$/.test(route)){route='guild-admin';html=window.Guild.adminPage();}
+ else if(route==='guild-admin')html=window.Guild.adminPage();
  else if(route==='editor'||route==='resources'){route='resources';html=resources();}
  else if(route==='rules')html=rules();else if(route==='why-rp')html=why();else if(/^character\/[0-4]$/.test(route))html=character(Number(route.split('/')[1]));else{route='squad';html=squad();}
  root.innerHTML=html;document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+route||(route.startsWith('character/')&&a.getAttribute('href')==='#squad'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -55,4 +55,4 @@ function render(scroll=true){
  if(route==='guild-admin')window.Guild.bindAdmin();
  if(scroll){window.scrollTo(0,0);root.focus({preventScroll:true});}
 }
-window.addEventListener('hashchange',()=>render());fetch('/api/site/config',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(x?.config){Object.assign(window.CONTENT,x.config.fields);if(Array.isArray(x.config.characters))data.characters=x.config.characters;}}).catch(()=>{}).finally(()=>{applyHeader();render(false);});
+window.addEventListener('hashchange',()=>render());window.SiteAPI.get().then(x=>{if(x?.config){Object.assign(window.CONTENT,x.config.fields);if(Array.isArray(x.config.characters))data.characters=x.config.characters;}}).catch(()=>{}).finally(()=>{applyHeader();render(false);});
