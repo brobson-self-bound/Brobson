@@ -110,3 +110,53 @@
 @media(max-width:760px){.illustrated-hero{min-height:265px}.illustrated-copy{padding:24px 18px}.illustrated-hero:before{background:linear-gradient(90deg,#071222f8,#102034b8 66%,#10203455)}.themed-guide .panel{padding:20px}.ornate-heading{font-size:24px}}
 @media print{.resource-illustration{min-height:0;border:0;box-shadow:none;background:none;margin:0 0 12px}.resource-illustration img,.resource-illustration:before{display:none}.resource-illustration .illustrated-copy{padding:0}.resource-illustration .illustrated-copy p{max-width:none}.resource-illustration .illustrated-copy h1,.resource-illustration .illustrated-copy p{text-shadow:none;color:#172232!important}.resource-guide .panel{box-shadow:none}}
 .guild-coming{margin-bottom:30px;display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:14px;align-items:center}.guild-coming .panel{margin:0}.guild-coming .artwork{border:3px double #c69b51}.guild-details{margin-bottom:32px}.guild-details .grid .panel{margin:0}.guild-details .actions{margin-bottom:12px}.themed-guide .grid.three .panel{margin-bottom:0}@media(max-width:760px){.guild-coming{grid-template-columns:1fr}.guild-coming .panel{order:2}}
+
+/* Refreshed editorial navigation and community spotlight */
+.navigation-trim{background:#101d2c;box-shadow:none;border-top:1px solid #b58b43;padding:0 16px;gap:12px;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.fantasy-nav,.fantasy-social{display:flex;flex-wrap:wrap;gap:0;align-items:center;width:auto;justify-content:flex-start}
+.fantasy-nav a,.fantasy-social a{border:0;border-radius:0;border-bottom:3px solid transparent;background:transparent;box-shadow:none;text-shadow:none;font:600 14px/1.25 system-ui,sans-serif;color:#e6d7b9;letter-spacing:.02em;min-height:48px;padding:10px 13px;white-space:nowrap}
+.fantasy-nav a:before,.fantasy-nav a:after,.fantasy-social a:before,.fantasy-social a:after{display:none}
+.fantasy-nav a[aria-current=page]{background:#d4ae5910;color:#ffda89;box-shadow:none;text-shadow:none;border:0;border-bottom:3px solid #e3b861}
+.fantasy-nav a:hover,.fantasy-social a:hover{background:#eac27512;filter:none;color:#ffda89}
+.fantasy-social a{font-size:13px;color:#c0d5ed}
+.fantasy-social .social-mark{display:none}
+.overview-hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #c29a53;border-radius:12px;min-height:260px;display:flex;align-items:center;padding:clamp(18px,4vw,50px);background:#111d2c}
+.overview-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.overview-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#102031f5,#102031c9 45%,#10203100);z-index:-1}
+.overview-hero>div{max-width:540px;color:#fff2d9}
+.overview-hero h1{font-size:clamp(30px,4.7vw,62px);line-height:1.05;margin:0 0 16px;color:#ffda89}
+.overview-hero p{font-size:clamp(15px,1.5vw,19px);line-height:1.5;margin-bottom:20px}
+.overview-columns{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:14px;margin:18px 0;align-items:start}
+.overview-columns .panel{margin:0;padding:20px}
+.overview-columns h2{font-size:25px;color:#ffe0a0;border-bottom:1px solid #b38b46;padding-bottom:9px}
+.overview-columns p,.overview-columns li{font-size:15px;line-height:1.55}
+.challenge-card ul{padding-left:18px}
+.challenge-card li{margin-bottom:10px}
+.rule-list{list-style:none;padding:0;margin:0}
+.rule-list li{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #cda96540}
+.rule-list li:last-child{border-bottom:0}
+.rule-list h3{font-size:16px;margin:0 0 4px;color:#ffdc95}
+.rule-list p{margin:0;font-size:14px}
+.rule-list .rule-num{flex:0 0 27px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;line-height:1;background:#9b7536;color:#fff3d0;font-size:14px}
+.join-community{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:24px;background:linear-gradient(120deg,#162e46,#111b26);border:1px solid #c29a53;border-radius:10px;margin:18px 0}
+.join-community h2{margin:0 0 5px;color:#ffda89}
+.join-community p{margin:0}
+.original-guide{margin:20px 0;padding:16px;border:1px solid #b38b46;border-radius:9px;background:#111e2c;color:#f7e1b6}
+.original-guide summary,.featured-member summary,.guild-card summary{cursor:pointer;color:#e9bf70;font-weight:bold}
+.original-guide img{margin-top:12px}
+.featured-panel{margin:20px 0}
+.featured-member{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid #cda96555;align-items:start}
+.member-portrait{height:150px;width:150px;object-fit:cover;border:2px solid #bf9d56;border-radius:10px;background:#172638}
+.placeholder-portrait{display:grid;place-items:center;font-size:55px;color:#d8b56c}
+.featured-empty{padding:10px 18px;background:#121d2c;border:1px dashed #9f804d;border-radius:8px}
+.featured-member h3{margin:0 0 8px;color:#ffe0a0;font-size:24px}
+.guild-form textarea[name=summary]{min-height:90px}
+.guild-form small{font-size:13px;display:block}
+.metrics-notice{color:#a5b2bc;font:12px/1.4 system-ui,sans-serif;flex-basis:100%}
+@media(max-width:850px){.overview-columns{grid-template-columns:1fr 1fr}.rules-card{grid-column:2;grid-row:1/3}.navigation-trim{justify-content:center}.fantasy-nav a,.fantasy-social a{min-height:40px;padding:8px 10px;font-size:13px}}
+@media(max-width:560px){.overview-columns{grid-template-columns:1fr}.rules-card{grid-column:auto;grid-row:auto}.join-community{flex-direction:column;align-items:flex-start}.featured-member{grid-template-columns:75px 1fr;gap:12px}.member-portrait{width:75px;height:75px;font-size:32px}.navigation-trim{padding:0 6px;gap:0}.fantasy-nav,.fantasy-social{justify-content:center}.fantasy-nav a,.fantasy-social a{font-size:12px;padding:7px 8px;min-height:36px}.overview-hero{min-height:230px}.overview-hero:before{background:linear-gradient(90deg,#102031f5,#102031b0 70%,#10203155)}}
+.overview-columns .panel{background:radial-gradient(ellipse at top left,#fff0d0,#e9d0a1);border:2px solid #b58b43;color:#302519;box-shadow:0 6px 22px #0005}
+.overview-columns .panel h2,.overview-columns .panel h3{color:#18334d}
+.overview-columns .panel p,.overview-columns .panel li{color:#302519}
+.overview-columns .rule-list li{border-color:#ad875b65}
+.overview-columns .rule-num{background:#17344e;border:1px solid #ad875b}

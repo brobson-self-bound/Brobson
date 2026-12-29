@@ -131,7 +131,7 @@
     "tab": "Series Overview",
     "key": "overview_title",
     "label": "Page title",
-    "value": "Series Overview",
+    "value": "Self-found, but not solo",
     "type": "text",
     "note": ""
   },
@@ -139,7 +139,7 @@
     "tab": "Series Overview",
     "key": "overview_subtitle",
     "label": "Subtitle",
-    "value": "Self-found, but not solo.",
+    "value": "The challenge",
     "type": "text",
     "note": ""
   },
@@ -147,7 +147,7 @@
     "tab": "Series Overview",
     "key": "overview_intro",
     "label": "Introduction",
-    "value": "Progress Alliance characters on the WoW Forever RPPvE server through farming, crafting, exploration and real progression.",
+    "value": "Follow Brobson’s Alliance warband on WoW Forever’s RPPvE server: gather, craft and earn every upgrade.",
     "type": "text",
     "note": ""
   },
@@ -163,7 +163,7 @@
     "tab": "Series Overview",
     "key": "challenge_items",
     "label": "Challenge bullet points",
-    "value": "Grouping for dungeons, raids and other content is welcome.\nNo player trading or Auction House usage.\nEach character is locked to two primary professions and contributes to raid and dungeon preparation.\nFollow the journey live on Twitch and through YouTube progress recaps.",
+    "value": "Group up for dungeons, raids and other content.\nBuild a warband that works together to earn gear.\nFollow the journey on Twitch and YouTube.",
     "type": "lines",
     "note": ""
   },
@@ -179,7 +179,7 @@
     "tab": "Series Overview",
     "key": "inspiration_body",
     "label": "Inspiration paragraphs",
-    "value": "The ironman and self-found style strips back the usual MMO loop: gathering materials, crafting equipment and earning each upgrade through progression.\nInstead of focusing on market profit, this is a slower, more rewarding journey toward personally earned gear.\nThe goal is also to build a community: guilds, dungeon and battleground groups, and eventually a raid team. Everyone is welcome, even if they do not play self-found.",
+    "value": "I’ve always loved the Ironman style: farm the materials, craft the gear and earn each upgrade.\nIt’s a slower, more rewarding adventure, with a community for guilds, groups and raids. Everyone is welcome.",
     "type": "lines",
     "note": ""
   },
@@ -203,7 +203,7 @@
     "tab": "Series Overview",
     "key": "rule_1_body",
     "label": "Rule 1 details",
-    "value": "No player trades or Auction House use. Gear, consumables, enchants and materials must be farmed and crafted by Brobson’s own characters.",
+    "value": "No player trading or Auction House. Farm and craft your own gear, consumables, enchants and materials.",
     "type": "text",
     "note": ""
   },
@@ -219,7 +219,7 @@
     "tab": "Series Overview",
     "key": "rule_2_body",
     "label": "Rule 2 details",
-    "value": "Legacy Points earned prior to this series on the PvE server may be used from the start.",
+    "value": "Legacy Points earned before the series on the PvE server can be used from the start.",
     "type": "text",
     "note": ""
   },
@@ -235,7 +235,7 @@
     "tab": "Series Overview",
     "key": "rule_3_body",
     "label": "Rule 3 details",
-    "value": "Max-level players should not trivialize content. Group with discretion to preserve the self-found spirit.",
+    "value": "Group with discretion; max-level players should not trivialize content.",
     "type": "text",
     "note": ""
   },
@@ -251,7 +251,7 @@
     "tab": "Series Overview",
     "key": "rule_4_body",
     "label": "Rule 4 details",
-    "value": "Unexpected situations will come up; the rules can be clarified or updated together as needed.",
+    "value": "Clarify or update the rules together when unexpected situations arise.",
     "type": "text",
     "note": ""
   },
@@ -355,7 +355,7 @@
     "tab": "Resources",
     "key": "resource_tracker_body",
     "label": "Starter explanation",
-    "value": "You do not need to be a programmer to start a self-found journey. Record your progress privately, share only what you choose, and build a public journal when you are ready.",
+    "value": "Track your own characters, professions, gear and adventures in a decorated workbook. No website or coding required.",
     "type": "text",
     "note": ""
   },
@@ -363,7 +363,7 @@
     "tab": "Resources",
     "key": "resource_roster_label",
     "label": "Roster download label",
-    "value": "Download blank roster template",
+    "value": "Download decorated warband tracker (.xlsx)",
     "type": "text",
     "note": ""
   },
@@ -379,7 +379,7 @@
     "tab": "Resources",
     "key": "resource_disclaimer",
     "label": "Template note",
-    "value": "Both downloads are blank community templates, not Brobson’s private spreadsheet or website administration.",
+    "value": "The downloads are independent community templates, not Brobson’s private control panel.",
     "type": "text",
     "note": ""
   },
@@ -395,7 +395,7 @@
     "tab": "Resources",
     "key": "res_1_steps",
     "label": "Guide 1 instructions",
-    "value": "Download the blank roster CSV above.\nOpen Google Sheets and create a spreadsheet.\nChoose File → Import → Upload. Select the CSV and insert it as a new sheet.\nRename the tab Roster. Add your character names, levels, gear and journal entries as you play.\nKeep sharing set to Restricted. Invite only people you want to edit or view your tracker.",
+    "value": "Download the decorated XLSX tracker.\nUpload it to Google Drive and open with Google Sheets.\nChoose File → Save as Google Sheets to make a native editable copy.\nAdd your characters, professions, gear and adventures.\nKeep sharing Restricted unless you want to share your personal tracker.",
     "type": "lines",
     "note": ""
   },
@@ -475,7 +475,7 @@
     "tab": "Resources",
     "key": "res_3_steps",
     "label": "Guide 3 instructions",
-    "value": "Keep your master Google Sheet private.\nMake a separate tab containing only character information you want visitors to see, with the same headers as the template.\nDownload that tab as CSV. Rename the exported file roster.csv.\nReplace roster.csv in your website’s GitHub repository and commit the change. Your published roster will display those updates.",
+    "value": "Keep your master Google Sheet private.\nUse the separate website-starter CSV for the public roster; preserve its headers.\nExport only the public roster tab as CSV and name it roster.csv.\nReplace roster.csv in your GitHub repository and commit the change.",
     "type": "lines",
     "note": ""
   },
@@ -835,7 +835,7 @@
     "tab": "Guild Info",
     "key": "guild_board_title",
     "label": "Community board heading",
-    "value": "Meet the guild",
+    "value": "Community characters & guild posts",
     "type": "text",
     "note": ""
   },
@@ -843,7 +843,7 @@
     "tab": "Guild Info",
     "key": "guild_board_intro",
     "label": "Community board description",
-    "value": "Member profiles, milestones, group invitations and events.",
+    "value": "Discover approved stories from fellow adventurers.",
     "type": "text",
     "note": ""
   },
@@ -851,7 +851,7 @@
     "tab": "Guild Info",
     "key": "guild_form_title",
     "label": "Submission form heading",
-    "value": "Add to the guild hall",
+    "value": "Share your character",
     "type": "text",
     "note": ""
   },
@@ -859,8 +859,80 @@
     "tab": "Guild Info",
     "key": "guild_form_intro",
     "label": "Submission form instructions",
-    "value": "Submit a character, backstory, milestone, group invitation or event for Brobson to review.",
+    "value": "Introduce your character to the community. Brobson reviews submissions before they appear here.",
     "type": "text",
     "note": ""
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rule_5_title",
+    "label": "Rule 5 title",
+    "value": "Two primary professions",
+    "type": "text",
+    "note": "Editable public website content"
+  },
+  {
+    "tab": "Series Overview",
+    "key": "rule_5_body",
+    "label": "Rule 5 body",
+    "value": "Each character is locked to two primary professions. The warband works together to cover materials, crafts and raid preparation.",
+    "type": "text",
+    "note": "Editable public website content"
+  },
+  {
+    "tab": "Guild Info",
+    "key": "featured_title",
+    "label": "Featured title",
+    "value": "Featured community member",
+    "type": "text",
+    "note": "Editable public website content"
+  },
+  {
+    "tab": "Guild Info",
+    "key": "featured_intro",
+    "label": "Featured intro",
+    "value": "Every adventurer has a story. Meet a member of our self-found community.",
+    "type": "text",
+    "note": "Editable public website content"
+  },
+  {
+    "tab": "Guild Info",
+    "key": "featured_empty",
+    "label": "Featured empty",
+    "value": "Our first featured adventurer is coming soon. Want to be next? Share your story below.",
+    "type": "text",
+    "note": "Editable public website content"
+  },
+  {
+    "tab": "Guild Info",
+    "key": "community_cta_title",
+    "label": "Community cta title",
+    "value": "Your adventure starts here",
+    "type": "text",
+    "note": "Editable public website content"
+  },
+  {
+    "tab": "Guild Info",
+    "key": "community_cta_text",
+    "label": "Community cta text",
+    "value": "Interested in making a self-found character and joining our community?",
+    "type": "text",
+    "note": "Editable public website content"
+  },
+  {
+    "tab": "Guild Info",
+    "key": "community_cta_label",
+    "label": "Community cta label",
+    "value": "Start today",
+    "type": "text",
+    "note": "Editable public website content"
+  },
+  {
+    "tab": "Guild Info",
+    "key": "community_cta_url",
+    "label": "Community cta url",
+    "value": "https://worldofwarcraft.blizzard.com/en-us/forever",
+    "type": "url",
+    "note": "Editable public website content"
   }
 ]

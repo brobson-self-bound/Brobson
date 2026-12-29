@@ -18,5 +18,9 @@
     }).catch(err=>{promise=null;throw err});
     return promise;
   }
-  window.SiteAPI={get,submitUrl:()=>url};
+  function track(metric){
+    if(!url||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||window.doNotTrack==='1')return;
+    fetch(url,{method:'POST',mode:'no-cors',body:new URLSearchParams({action:'analytics',metric}),keepalive:true}).catch(()=>{});
+  }
+  window.SiteAPI={get,track,submitUrl:()=>url};
 }());
