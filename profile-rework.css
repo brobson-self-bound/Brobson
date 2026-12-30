@@ -1,0 +1,83 @@
+/* Profile skin V6: exact source artwork, clean shared title plates, wide lore. */
+.brp-profile{--brp-paper:#f3d099;--brp-ink:#302014;--brp-yellow:#ffdb62;--brp-title:Georgia,'Times New Roman',serif;display:grid;gap:23px;min-width:0;padding:14px;background:#071525 url('Squad-Navy-Seamless.png') repeat;color:var(--brp-ink)}
+.brp-top{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:20px;align-items:start}
+.brp-left-stack{display:grid;gap:18px;min-width:0}
+.brp-lower{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:20px;align-items:start}
+.brp-profile .panel:not(.brp-original-art),.brp-profile .brp-highlights,.brp-profile .brp-story-frame{position:relative;min-width:0;padding:12px 12px 15px;margin:0;color:var(--brp-ink);background:linear-gradient(#fff5d143,#fff5d143),url('Squad-Parchment.webp') center/cover;border:17px solid #b57c29;border-image:url('Squad-Ornate-Frame.png') 42 stretch;border-radius:0;box-shadow:0 4px 12px #0006;overflow:visible}
+.brp-profile .panel::before,.brp-profile .panel::after{content:none}
+.brp-profile .brp-original-art{position:relative;background:transparent;border:0;padding:0!important;margin:0;box-shadow:none;overflow:visible}
+.brp-original-art>.living-progress,.brp-original-art>.actions{margin:8px 10px 0}
+.brp-portrait{position:relative;min-width:0}
+.brp-clean-passport{container-type:inline-size;aspect-ratio:622/648;background:url('Bjorbson-Clean-Passport.png') center/100% 100% no-repeat;overflow:visible}
+.brp-profile .brp-portrait-window{position:absolute!important;display:block!important;width:87.62057878%!important;height:41.20370370%!important;left:6.10932476%!important;top:9.25925926%!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.brp-profile .brp-portrait-window:before,.brp-profile .brp-portrait-window:after{content:none!important}
+.brp-profile .brp-portrait-window>img.artwork{position:absolute!important;width:281.8348623853%!important;max-width:none!important;height:auto!important;left:-5.871559633%!important;top:-20.2247191%!important;display:block!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important;border-radius:0!important;opacity:0!important}
+.brp-live-art-values{position:absolute;inset:0;z-index:3;pointer-events:none}
+.brp-live-art-value{position:absolute;left:48.71%;width:44.1%;height:5.4%;display:flex;align-items:center;color:#17120d;font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:4.05cqw;line-height:1.05;-webkit-text-stroke:.17px #21150b;isolation:isolate;overflow:hidden;overflow-wrap:anywhere}
+.brp-live-art-value:before{content:"";position:absolute;inset:0 auto 0 -1.6%;z-index:-1;background-size:100% 100%;background-repeat:no-repeat}
+.brp-live-art-value.row-0{top:62.04%;font-size:3.65cqw}
+.brp-live-art-value.row-0:before{width:94%;background-image:url('Bjorbson-Stat-Patch-0.png')}
+.brp-live-art-value.row-1{top:68.98%}
+.brp-live-art-value.row-1:before{width:36%;background-image:url('Bjorbson-Stat-Patch-1.png')}
+.brp-live-art-value.row-2{top:75.93%;color:#d795e6;-webkit-text-stroke:.7px #351b30}
+.brp-live-art-value.row-2:before{width:43%;background-image:url('Bjorbson-Stat-Patch-2.png')}
+.brp-live-art-value.row-3{top:82.87%;font-size:3.35cqw}
+.brp-live-art-value.row-3:before{width:100%;background-image:url('Bjorbson-Stat-Patch-3.png')}
+.brp-live-art-value.row-4{top:89.81%;font-size:4.15cqw}
+.brp-live-art-value.row-4:before{content:none}
+.brp-live-nameplate{position:absolute;left:2.4%;top:50.5%;width:95.6%;height:9.8%;background:url('Brobson-Clean-Title-Plate.png') center/100% 100% no-repeat;display:grid;place-items:center;padding:0 4%;font:900 5.0cqw/1 var(--brp-title);text-align:center;color:var(--brp-yellow);text-transform:uppercase;z-index:4}
+.brp-profile .profile-art{width:100%;max-width:none;margin:0}
+.brp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:10px 0;font-size:15px}
+.brp-facts dt,.brp-facts dd{margin:0;padding:7px 8px;border-bottom:1px solid #9c693e51}
+.brp-facts dt{font-weight:bold;color:#53371c}
+.brp-facts dd{overflow-wrap:anywhere}
+/* ONE title font, ONE yellow color, ONE clean beveled plate. No image crops. */
+.brp-profile h2,.brp-profile .brp-highlights-title,.brp-profile .brp-full-story-title,.brp-profile .brp-highlight-label,.brp-profile .brp-lore-part h3,.brp-profile .brp-betrayal-heading,.brp-profile .profession-group{
+ background:url('Brobson-Clean-Title-Plate.png') center/100% 100% no-repeat;
+ color:var(--brp-yellow);font-family:var(--brp-title);font-weight:900;text-transform:uppercase;line-height:1.15;
+ text-align:center;text-shadow:0 1px 2px #1b1006;-webkit-text-stroke:0;
+ border:0;display:block;width:min(100%,470px);margin:0 auto 13px;padding:12px 23px;font-size:clamp(17px,1.9vw,23px);overflow-wrap:anywhere
+}
+.brp-profile .brp-highlights-title{font-size:clamp(16px,1.65vw,20px)}
+.brp-profile .brp-highlight-label,.brp-profile .brp-lore-part h3,.brp-profile .brp-betrayal-heading,.brp-profile .profession-group{font-size:15px;padding:9px 18px;width:min(100%,360px);margin:0 0 8px}
+.brp-profile .brp-highlight-label{font-size:14px}
+.brp-profile .brp-lore-part h3,.brp-profile .brp-betrayal-heading{font-size:17px;width:min(100%,400px);padding:11px 22px}
+.brp-profile .brp-original-art>h2.sr-only{background:none}
+.brp-highlights-list{display:grid;grid-template-columns:1fr;gap:13px}
+.brp-highlight{padding:0 0 8px;border-bottom:1px solid #92622c66}
+.brp-highlight:last-child{border:0;padding-bottom:0}
+.brp-highlight p{font:700 15px/1.42 var(--brp-title);margin:0;padding:0 3px;color:var(--brp-ink)}
+.brp-dossier-highlights{isolation:isolate}
+.brp-dossier-highlights:before{content:"";position:absolute;right:8px;bottom:9px;width:100px;height:106px;background:url('Bjorbson-Lore-Crest.webp') center/contain no-repeat;mix-blend-mode:multiply;opacity:.16;z-index:-1;pointer-events:none}
+.brp-story-frame{--brp-story-height:650px;display:flex;flex-direction:column;align-self:stretch}
+.brp-lore-scroll{overflow:auto;overscroll-behavior:contain;height:var(--brp-story-height);min-height:420px;max-height:1000px;scrollbar-color:#9c661f #dfbd83;padding:2px 15px 2px 5px;font:700 18px/1.58 var(--brp-title);color:#2b1b0c}
+.brp-lore-part{padding:0 0 20px;margin:0 0 18px;border-bottom:1px solid #9c632967}
+.brp-lore-part:last-child{border:0}
+.brp-lore-part p{white-space:pre-wrap;margin:0 0 15px}
+.brp-lore-part .quote{margin:9px 0;padding:8px 12px;border-left:3px solid #a46e24;font-style:italic;color:#3f2a15}
+.brp-gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:470px;overflow:auto;overscroll-behavior:contain;padding:1px 5px 2px 1px;scrollbar-color:#ad7829 #dcb97b}
+.brp-gear-row{display:grid;grid-template-columns:29px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-items:center;min-height:50px;background:linear-gradient(140deg,#292421,#101822 76%);border:1px solid #d3a34a;border-radius:4px;box-shadow:inset 0 0 0 1px #775522,0 2px 3px #4a2a1630;padding:6px 8px;min-width:0}
+.brp-slot-mark{grid-row:span 2;display:grid;place-items:center;height:29px;width:29px;border:1px solid #d6a858;background:linear-gradient(#2f3041,#0c1422);color:#f6dfa2;font:700 10px Georgia,serif;border-radius:4px}
+.brp-slot-label{font-size:12px;color:#f3d184;line-height:1.15;font-weight:700}
+.brp-item{font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;color:#f6e1b2}
+a.brp-item{color:#b0d8ff;text-decoration:underline;text-underline-offset:2px}
+.brp-empty .brp-item{color:#c2b8a7;font-weight:400}
+.brp-hint,.brp-profile .muted,.brp-notes{color:#62421e;font-size:13px;margin:0 0 12px;font-weight:600}
+.brp-profile .progress-missing{color:#f6dfa2;background:linear-gradient(145deg,#262323,#101b25);border:2px solid #a87c31;border-radius:5px;padding:8px 10px;margin:7px 0;box-shadow:inset 0 0 0 1px #e2bd6c50}
+.brp-profile .progress-missing small{color:#dfc59a}
+.brp-forge-detail{height:75px;margin:12px -5px 0;background:url('Bjorbson-Forge-Detail.webp') center/cover no-repeat;border:1px solid #976123}
+.brp-journal-scroll{max-height:310px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#ad7829 #dcb97b;padding:2px 5px;font:700 17px/1.5 var(--brp-title);color:#352014}
+.brp-journal-scroll .list-item{color:#352014;border-color:#94622e6b}
+.brp-lore-scroll:focus-visible,.brp-journal-scroll:focus-visible,.brp-gear-grid:focus-visible{outline:2px solid #845217;outline-offset:1px}
+/* The metal itself glints. NEVER add a straight rim over the source art. */
+@property --brp-gold-angle{syntax:"<angle>";inherits:false;initial-value:18deg}
+@keyframes brp-gold-sweep {from{--brp-gold-angle:18deg}to{--brp-gold-angle:378deg}}
+@keyframes brp-frame-glow {0%,100%{filter:brightness(1)}50%{filter:brightness(1.17)}}
+.brp-profile .brp-motion-frame:not(.brp-clean-passport)::after{content:"";position:absolute;inset:-17px;border:17px solid transparent;border-image:url('Squad-Ornate-Frame.png') 42 stretch;pointer-events:none;z-index:3;animation:brp-frame-glow 8s ease-in-out infinite}
+.brp-profile .brp-clean-passport.brp-motion-frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:conic-gradient(from var(--brp-gold-angle),#8d571f 0deg,#d5a446 18deg,#edc873 42deg,#fff0ae 49deg,#fffce4 54deg,#fff1b7 60deg,#d89b38 73deg,#9a6229 114deg,#e5b95d 153deg,#f8d989 170deg,#d1a149 198deg,#a36a2a 239deg,#c49339 273deg,#ffcc69 293deg,#fff9d9 303deg,#fff5bc 309deg,#e5a942 320deg,#956025 342deg,#8d571f 360deg);mask-image:url('Bjorbson-Original-Gold-Mask.png');mask-size:100% 100%;-webkit-mask-image:url('Bjorbson-Original-Gold-Mask.png');-webkit-mask-size:100% 100%;mix-blend-mode:screen;opacity:.38;animation:brp-gold-sweep 12s linear infinite}
+.brp-profile.brp-motion-off .brp-motion-frame::after{animation:none!important;opacity:0}
+@media(max-width:780px){.brp-profile{padding:8px;gap:16px}.brp-top,.brp-lower{grid-template-columns:1fr;gap:16px}.brp-profile .panel:not(.brp-original-art),.brp-profile .brp-highlights,.brp-profile .brp-story-frame{border-width:13px;padding:10px}.brp-profile .brp-motion-frame:not(.brp-clean-passport)::after{inset:-13px;border-width:13px}.brp-lore-scroll{height:min(var(--brp-story-height),500px);min-height:320px;font-size:17px}.brp-gear-grid{max-height:540px}.brp-highlights-list{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.brp-highlights-list,.brp-gear-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.brp-profile .brp-motion-frame::after{animation:none!important;opacity:0}}
+@media print{.brp-profile .brp-motion-frame::after{display:none!important}.brp-lore-scroll,.brp-gear-grid,.brp-journal-scroll{height:auto;max-height:none;overflow:visible}}
+@media(min-width:781px){.brp-story-frame .brp-lore-scroll{flex:1 1 var(--brp-story-height)}}
