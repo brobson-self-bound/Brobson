@@ -1,0 +1,26 @@
+/* Scope every visual rule to the new overview and original banner artwork. */
+.bo-layout{width:100%;display:block;padding:0;box-sizing:border-box}
+.bo-row{display:grid;grid-template-columns:524fr 475fr 531fr;gap:12px;margin-top:12px;align-items:start}
+.bo-section{position:relative;isolation:isolate;min-width:0;box-shadow:0 0 0 1px #9a6c32,0 3px 12px #0009}
+.bo-section::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;border:1px solid #e6b85a;box-shadow:inset 0 0 6px #ffdf7c42;animation:bo-gold 7s ease-in-out infinite}
+.bo-philosophy::after{animation-delay:1.6s}.bo-rules::after{animation-delay:2.8s}.bo-community::after{animation-delay:.7s}
+@keyframes bo-gold{0%,100%{opacity:.25}50%{opacity:1;box-shadow:0 0 7px #ffce6266,inset 0 0 7px #ffdf7c66}}
+.bo-tile{width:100%;background-image:var(--bo-image);background-repeat:no-repeat}
+.bo-hotspot{position:absolute;top:74.7%;height:20.2%;border:none;background:transparent;cursor:pointer;z-index:3;border-radius:8%;display:block;padding:0}
+.bo-hotspot:hover,.bo-hotspot:focus-visible{outline:2px solid #fff4b8;outline-offset:1px;box-shadow:0 0 10px 2px #ffdf7e;background:#fff2b015}
+.bo-discord{left:5.3%;width:22.3%}.bo-guild{left:28.1%;width:22.4%}.bo-twitch{left:51.3%;width:22.4%}.bo-story{left:74.5%;width:22.8%}
+.bo-banner-scene{position:relative;display:block;overflow:hidden;isolation:isolate}
+.bo-banner-fx{position:absolute;inset:0;pointer-events:none;z-index:1}
+.bo-light{position:absolute;pointer-events:none;z-index:1;border-radius:50%;mix-blend-mode:screen;animation:bo-firelight 4.8s ease-in-out infinite;opacity:.42}
+.bo-forge{left:11%;top:48%;width:25%;height:41%;background:radial-gradient(ellipse,rgba(255,170,34,.43),rgba(255,95,16,.16) 35%,transparent 72%);animation-delay:-1.2s}
+.bo-door{left:84%;top:18%;width:10%;height:48%;background:radial-gradient(ellipse,rgba(255,181,59,.47),transparent 70%);animation-delay:-2.7s}
+.bo-fire{left:72%;top:49%;width:12%;height:31%;background:radial-gradient(ellipse,rgba(255,128,28,.47),transparent 70%);animation-delay:-.6s}
+.bo-lantern{left:83.7%;top:13%;width:5.9%;height:39%;background:radial-gradient(ellipse,rgba(255,207,73,.65),rgba(255,160,28,.15) 45%,transparent 72%);animation-delay:-1.7s}
+.bo-anvil{left:94.1%;top:41%;width:5.5%;height:41%;background:radial-gradient(ellipse,rgba(255,112,10,.45),transparent 70%);animation-delay:-2.3s}
+.bo-embers{position:absolute;left:12%;top:46%;height:35%;width:19%;pointer-events:none;overflow:hidden;z-index:2}
+.bo-ember{position:absolute;left:var(--x);bottom:var(--y);width:var(--s);height:var(--s);border-radius:100%;background:#ffd37b;box-shadow:0 0 4px 1px #ff9b28;animation:bo-ember-rise var(--d) linear infinite;animation-delay:var(--delay);opacity:0}
+@keyframes bo-firelight{0%,100%{opacity:.31;transform:scale(.95)}22%{opacity:.56;transform:scale(1.025)}40%{opacity:.39}64%{opacity:.63;transform:scale(1.04)}81%{opacity:.36;transform:scale(.99)}}
+@keyframes bo-ember-rise{0%{opacity:0;transform:translateY(0)}12%{opacity:.8}72%{opacity:.4}100%{opacity:0;transform:translate(var(--drift),-65px)}}
+@media(max-width:720px){.bo-row{grid-template-columns:1fr;gap:14px}.bo-challenge{overflow-x:auto}.bo-challenge .bo-tile{min-width:620px}.bo-challenge .bo-light{display:none}}
+@media(prefers-reduced-motion:reduce){.bo-section::after,.bo-light,.bo-ember{animation:none}.bo-light,.bo-ember{opacity:0}}
+@media print{.bo-section::after,.bo-banner-fx,.bo-light{display:none}.bo-tile{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
