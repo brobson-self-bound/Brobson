@@ -24,7 +24,7 @@ function gear(c){
 
 // Story scenes are configured separately in story-gallery.js.
 function storyGallery(c){
- const p=panel('Illustrated story','brp-story-gallery');
+ const p=panel('Bjorbson Bristlebeard: Tempered By Betrayal','brp-story-gallery');
  p.setAttribute('aria-label','Illustrated character story');
  const configured=window.BROBSON_STORY_GALLERIES?.[c.id]||[];
  const slides=(Array.isArray(configured)?configured:[]).filter(x=>x&&typeof x.src==='string'&&(/^(?:assets\/|story-images\/)[\w./-]+$/i.test(x.src)||url(x.src)));
@@ -112,12 +112,17 @@ function upgrade(){
  if(summaries.children.length)highlights.append(summaries);
  const storyFrame=el('section','brp-story-frame');
  const requestedHeight=Number(c.display?.storyHeight);if(Number.isFinite(requestedHeight)&&requestedHeight>=420&&requestedHeight<=1000)storyFrame.style.setProperty('--brp-story-height',requestedHeight+'px');
- const fullHeading=el('h3','brp-full-story-title',c.display?.storyTitle||(newBjorbsonLayout?c.name+': '+(c.subtitle||'Tempered By Betrayal'):'Full character story'));storyFrame.append(fullHeading);
- const scroll=el('div','brp-lore-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Scrollable character story');
+ const fullHeading=el('h3','brp-full-story-title',newBjorbsonLayout?'Character Summary':(c.display?.storyTitle||'Full character story'));storyFrame.append(fullHeading);
+ const scroll=el('div','brp-lore-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label',newBjorbsonLayout?'Scrollable character summary':'Scrollable character story');
  function section(title,content){const x=el('section','brp-lore-part');const chapter=el('h3','',title);
  
  x.append(chapter);if(Array.isArray(content)){for(const v of content)x.append(el('blockquote','quote',v));if(!content.length)x.append(el('p','muted','Not yet recorded.'))}else for(const p of String(content||'Not yet recorded.').split(/\n+/))x.append(/^the betrayal$/i.test(p.trim())?el('h4','brp-betrayal-heading',p):el('p','',p));scroll.append(x)}
- section('Backstory',c.backstory);section('Moral compass',c.compass);section('Signature attitude',c.attitude);section('Roleplay one-liners',c.quotes||[]);
+ if(newBjorbsonLayout){
+  section('The Betrayal (TL:DR)',c.profileExtras?.summary||'Exiled for refusing a corrupt order that would sacrifice innocents, Bjorbson forged a new purpose: serving the Light on his own terms.');
+  const first=scroll.lastElementChild,more=el('details','brp-full-backstory'),toggle=el('summary','','Read the full RP story');
+  const full=el('div','brp-full-backstory-copy');for(const paragraph of String(c.backstory||'Not yet recorded.').split(/\n+/))full.append(el('p','',paragraph));
+  more.append(toggle,full);first.append(more);
+ }else section('Backstory',c.backstory);section('Moral compass',c.compass);section('Signature attitude',c.attitude);section('Roleplay one-liners',c.quotes||[]);
  storyFrame.append(scroll);const stack=el('div','brp-left-stack');stack.append(passport);if(!newBjorbsonLayout&&summaries.children.length)stack.append(highlights);
  if(newBjorbsonLayout){const storyStack=el('div','brp-right-stack'),gallery=storyGallery(c);gallery.classList.add('brp-motion-frame');storyStack.append(gallery,storyFrame);upper.append(stack,storyStack)}else upper.append(stack,storyFrame);
  const lower=el('div','brp-lower');
@@ -136,7 +141,10 @@ function upgrade(){
  let journal=find(children,'Adventure journal')||find(children,'Adventure log')||panel('Adventure log','');
  journal.classList.add('brp-journal');journal.querySelector('h2').textContent='Adventure log';
  const journalScroll=el('div','brp-journal-scroll');journalScroll.tabIndex=0;journalScroll.setAttribute('role','region');journalScroll.setAttribute('aria-label','Scrollable adventure log');for(const node of [...journal.children].slice(1))journalScroll.append(node);journal.append(journalScroll);
- root.append(upper,lower,journal);
+ root.append(upper,lower);
+ const extras=newBjorbsonLayout&&window.BrobsonProfileExtras?.build(c);
+ if(extras)root.append(extras);
+ root.append(journal);
  // The same gold sweep as the original site; these decorators never replace
  // the existing living-portrait, portrait frames, or progress canvases.
  const frames=[illustrated?portrait:passport,highlights,storyFrame,prof,equipment,journal];
