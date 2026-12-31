@@ -571,3 +571,25 @@ main .brp-lore-part p {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+
+/* Resources contact banner: full image is the email link. */
+.resource-contact-banner {
+ display:block;
+ width:100%;
+ margin:0 0 24px;
+ border-radius:8px;
+ box-shadow:0 5px 16px #050b1370;
+ cursor:pointer;
+}
+.resource-contact-banner img {
+ display:block;
+ width:100%;
+ height:auto;
+ border-radius:inherit;
+}
+.resource-contact-banner:hover {box-shadow:0 0 18px #efc16b80;}
+.resource-contact-banner:focus-visible {outline:3px solid #f1ce8e;outline-offset:4px;}
+@media print {
+ .resource-contact-banner {box-shadow:none;break-inside:avoid;margin:0 0 12px;}
+}
