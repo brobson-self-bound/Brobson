@@ -21,6 +21,40 @@ function gear(c){
  if(Array.isArray(c.gear)&&c.gear.length){const d=el('details','brp-notes');d.append(el('summary','','Previous gear notes'));for(const v of c.gear)d.append(el('p','',v));p.append(d)}
  return p;
 }
+
+// Story scenes are configured separately in story-gallery.js.
+function storyGallery(c){
+ const p=panel('Illustrated story','brp-story-gallery');
+ p.setAttribute('aria-label','Illustrated character story');
+ const configured=window.BROBSON_STORY_GALLERIES?.[c.id]||[];
+ const slides=(Array.isArray(configured)?configured:[]).filter(x=>x&&typeof x.src==='string'&&(/^(?:assets\/|story-images\/)[\w./-]+$/i.test(x.src)||url(x.src)));
+ const viewport=el('div','brp-gallery-viewport'),img=el('img','brp-gallery-image'),empty=el('div','brp-gallery-empty');
+ empty.append(el('span','brp-gallery-empty-title','Story illustrations coming soon'));
+ const caption=el('p','brp-gallery-caption'),controls=el('div','brp-gallery-controls');
+ const prev=el('button','brp-gallery-arrow','‹'),next=el('button','brp-gallery-arrow','›'),counter=el('span','brp-gallery-count'),dots=el('div','brp-gallery-dots');
+ for(const [button,label] of [[prev,'Previous story illustration'],[next,'Next story illustration']]){button.type='button';button.setAttribute('aria-label',label)}
+ caption.setAttribute('aria-live','polite');counter.setAttribute('aria-live','polite');img.decoding='async';
+ let current=0;
+ viewport.append(img,empty);controls.append(prev,counter,next);p.append(viewport,caption,controls,dots);
+ const dotButtons=slides.map((slide,i)=>{const b=el('button','brp-gallery-dot');b.type='button';b.setAttribute('aria-label','Show illustration '+(i+1));b.addEventListener('click',()=>show(i));dots.append(b);return b});
+ function show(i){
+  if(!slides.length){img.hidden=true;empty.hidden=false;caption.hidden=true;prev.disabled=next.disabled=true;counter.textContent='No illustrations yet';dots.hidden=true;return}
+  current=(i+slides.length)%slides.length;const slide=slides[current];
+  empty.hidden=true;img.hidden=false;img.alt=slide.alt||slide.title||'Story illustration '+(current+1);caption.textContent=[slide.title,slide.caption].filter(Boolean).join(' — ');caption.hidden=!caption.textContent;
+  img.onerror=()=>{img.hidden=true;empty.hidden=false;empty.firstChild.textContent='Illustration unavailable'};
+  img.src=slide.src;counter.textContent=(current+1)+' / '+slides.length;prev.disabled=next.disabled=slides.length<2;dots.hidden=slides.length<2;
+  dotButtons.forEach((b,j)=>{if(j===current)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+ }
+ prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));
+ p.addEventListener('keydown',e=>{if(slides.length<2)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(current+(e.key==='ArrowLeft'?-1:1))}});
+ show(0);return p;
+}
+function gearPortrait(c,top){
+ const figure=el('figure','brp-gear-portrait');
+ const art=top.querySelector('.profile-art');if(art)figure.append(art);
+ const banner=el('figcaption','brp-gear-nameplate',c.name);figure.append(banner);return figure;
+}
+
 function upgrade(){
  const m=location.hash.match(/^#character\/(\d+)$/),top=main.querySelector('.profile-top');if(!m||!top||main.querySelector('.brp-profile'))return;
  const c=window.SQUAD_DATA?.characters?.[Number(m[1])];if(!c)return;
@@ -32,6 +66,8 @@ function upgrade(){
  const root=el('article','brp-profile'+(c.animations===false||c.display?.goldMotion===false?' brp-motion-off':'')),upper=el('div','brp-top'),passport=panel(c.name,'brp-passport'),lore=panel('Character story','brp-lore');
  const portrait=el('div','brp-portrait');
  const illustrated=!!dossier;
+ const newBjorbsonLayout=c.id==='bjorbson';
+ if(newBjorbsonLayout)root.classList.add('brp-bjorbson-layout');
  if(dossier){
   passport.classList.add('brp-illustrated-passport');
   portrait.classList.add('brp-clean-passport');
@@ -76,13 +112,14 @@ function upgrade(){
  if(summaries.children.length)highlights.append(summaries);
  const storyFrame=el('section','brp-story-frame');
  const requestedHeight=Number(c.display?.storyHeight);if(Number.isFinite(requestedHeight)&&requestedHeight>=420&&requestedHeight<=1000)storyFrame.style.setProperty('--brp-story-height',requestedHeight+'px');
- const fullHeading=el('h3','brp-full-story-title',c.display?.storyTitle||'Full character story');storyFrame.append(fullHeading);
+ const fullHeading=el('h3','brp-full-story-title',c.display?.storyTitle||(newBjorbsonLayout?c.name+': '+(c.subtitle||'Tempered By Betrayal'):'Full character story'));storyFrame.append(fullHeading);
  const scroll=el('div','brp-lore-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Scrollable character story');
  function section(title,content){const x=el('section','brp-lore-part');const chapter=el('h3','',title);
  
  x.append(chapter);if(Array.isArray(content)){for(const v of content)x.append(el('blockquote','quote',v));if(!content.length)x.append(el('p','muted','Not yet recorded.'))}else for(const p of String(content||'Not yet recorded.').split(/\n+/))x.append(/^the betrayal$/i.test(p.trim())?el('h4','brp-betrayal-heading',p):el('p','',p));scroll.append(x)}
  section('Backstory',c.backstory);section('Moral compass',c.compass);section('Signature attitude',c.attitude);section('Roleplay one-liners',c.quotes||[]);
- storyFrame.append(scroll);const stack=el('div','brp-left-stack');stack.append(passport);if(summaries.children.length)stack.append(highlights);upper.append(stack,storyFrame);
+ storyFrame.append(scroll);const stack=el('div','brp-left-stack');stack.append(passport);if(!newBjorbsonLayout&&summaries.children.length)stack.append(highlights);
+ if(newBjorbsonLayout){const storyStack=el('div','brp-right-stack'),gallery=storyGallery(c);gallery.classList.add('brp-motion-frame');storyStack.append(gallery,storyFrame);upper.append(stack,storyStack)}else upper.append(stack,storyFrame);
  const lower=el('div','brp-lower');
  let prof=find(oldPanels,'Professions')||panel('Professions','');prof.classList.add('brp-professions');
  const secondary=['First Aid','Cooking','Fishing'],recorded=(c.professions||[]).map(p=>String(p.name).toLowerCase());
@@ -91,7 +128,11 @@ function upgrade(){
  if(illustrated){prof.classList.add('brp-original-forge');prof.append(el('div','brp-forge-detail'));}
  const equipment=gear(c);
  const gearWindow=equipment.querySelector('.brp-gear-grid');if(gearWindow){gearWindow.tabIndex=0;gearWindow.setAttribute('role','region');gearWindow.setAttribute('aria-label','Scrollable gear slots');}
- lower.append(prof,equipment);
+ if(newBjorbsonLayout){
+  stack.append(prof);
+  lower.classList.add('brp-centered-gear');
+  lower.append(gearPortrait(c,top),equipment);
+ }else lower.append(prof,equipment);
  let journal=find(children,'Adventure journal')||find(children,'Adventure log')||panel('Adventure log','');
  journal.classList.add('brp-journal');journal.querySelector('h2').textContent='Adventure log';
  const journalScroll=el('div','brp-journal-scroll');journalScroll.tabIndex=0;journalScroll.setAttribute('role','region');journalScroll.setAttribute('aria-label','Scrollable adventure log');for(const node of [...journal.children].slice(1))journalScroll.append(node);journal.append(journalScroll);
