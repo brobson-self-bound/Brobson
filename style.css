@@ -544,3 +544,30 @@
  .squad-roster-board .squad-roster-card .compact-progress .living-canvas{height:6px}
  .squad-roster-board .squad-card-chevron{font-size:16px}
 }
+
+
+/* Extended write-ups: preserve author-entered line and paragraph breaks.
+   Single Enter starts a new line; a blank line separates paragraphs.
+   Existing wrapping, card layout, colors, and animations stay unchanged. */
+main .themed-guide .panel p,
+main .resource-guide .illustrated-copy p,
+main .resource-links a > span,
+main .overview-hero p,
+main .overview-columns .panel p,
+main .join-community p,
+main .guild-hero-copy p,
+main .guild-coming .panel p,
+main .guild-board .section-head p,
+main .featured-member p,
+main .guild-card p,
+main .brp-journal-scroll .list-item {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the existing full story and guild text behavior. */
+main .guild-story,
+main .brp-lore-part p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
