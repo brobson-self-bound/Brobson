@@ -17,23 +17,21 @@ function highlights(c){
  const p=panel('Highlights','brp-stream-highlights'),list=el('div','brp-clip-list');
  const clips=(Array.isArray(c.profileExtras?.clips)?c.profileExtras.clips:[]).filter(x=>x&&clipSlug(x.url)).slice(0,30);
  if(!clips.length){p.append(el('p','brp-extra-empty','Twitch highlights coming soon.'));return p}
- const player=el('div','brp-clip-player');player.hidden=true;
- let current=null;
  for(const clip of clips){
-  const slug=clipSlug(clip.url),title=clean(clip.title)||'Twitch highlight';
-  const row=el('article','brp-clip-card'),play=el('button','brp-clip-play','▶  '+title),caption=el('p','brp-clip-description',clean(clip.description,500)),link=el('a','brp-clip-link','Watch on Twitch ↗');
-  play.type='button';play.setAttribute('aria-expanded','false');link.href='https://clips.twitch.tv/'+encodeURIComponent(slug);link.target='_blank';link.rel='noopener noreferrer';
-  play.addEventListener('click',()=>{
-   if(location.protocol!=='https:'||!location.hostname||player.clientWidth<400&&p.clientWidth<440){window.open(link.href,'_blank','noopener,noreferrer');return}
-   if(current===play){player.replaceChildren();player.hidden=true;play.setAttribute('aria-expanded','false');current=null;return}
-   current?.setAttribute('aria-expanded','false');current=play;play.setAttribute('aria-expanded','true');
-   const frame=el('iframe','brp-clip-iframe');frame.title=title;frame.allowFullscreen=true;frame.allow='fullscreen';frame.src='https://clips.twitch.tv/embed?'+new URLSearchParams({clip:slug,parent:location.hostname,autoplay:'false'});
-   const close=el('button','brp-clip-close','Close player');close.type='button';close.addEventListener('click',()=>{player.replaceChildren();player.hidden=true;play.setAttribute('aria-expanded','false');current=null;play.focus()});
-   player.replaceChildren(frame,close);player.hidden=false;player.scrollIntoView({block:'nearest'});
-  });
-  row.append(play);if(caption.textContent)row.append(caption);row.append(link);list.append(row);
+  const title=clean(clip.title)||'Twitch highlight';
+  const row=el('article','brp-clip-card'),heading=el('h3','brp-clip-title',title);
+  row.append(heading);
+  const media=window.BrobsonJournalMedia?.videoCard(clip.url,title,clip.thumbnail);
+  if(media)row.append(media);
+  else {
+   const link=el('a','brp-clip-link','Watch on Twitch ↗');
+   link.href='https://clips.twitch.tv/'+encodeURIComponent(clipSlug(clip.url));link.target='_blank';link.rel='noopener noreferrer';row.append(link);
+  }
+  const desc=clean(clip.description,500);
+  if(desc){const caption=el('div','brp-clip-description bj-shortcode-entry');const formatted=window.BrobsonJournalMedia?.render(desc);if(formatted)caption.append(formatted);else caption.textContent=desc;row.append(caption)}
+  list.append(row);
  }
- p.append(player,list);return p;
+ p.append(list);return p;
 }
 function normalizeNodes(raw){
  const groups=new Map(),seen=new Set(),positions=new Set();
