@@ -6,7 +6,7 @@
   if(!main) return;
   const base = new URL('.',document.currentScript.src);
   const css = document.createElement('link');
-  css.rel='stylesheet';css.href=new URL('overview-rework.css?v=wide-graphics-2',base).href;
+  css.rel='stylesheet';css.href=new URL('overview-rework.css?v=wide-graphics-3',base).href;
   document.head.append(css);
   const panels=[
     ['challenge','Challenge Overview',0,0,1536,329,'Brobson is taking on WoW Forever with a self-imposed Self-Found challenge. Alliance characters form one interconnected warband. Gather and craft resources; no player trading or Auction House.'],

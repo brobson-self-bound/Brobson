@@ -45,3 +45,9 @@
  .bo-challenge .bo-stage:not(.bo-wide-art){min-width:620px}
 }
 @media print{.bo-stage.bo-wide-art{min-width:0}.bo-section{overflow:visible;break-inside:avoid}}
+
+/* Smaller secondary graphics: the Challenge Overview stays full-width. */
+.bo-row{width:85%;margin-left:auto;margin-right:auto}
+@media(max-width:720px){
+ .bo-row{width:100%}
+}
