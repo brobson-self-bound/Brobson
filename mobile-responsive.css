@@ -1,0 +1,84 @@
+/* Brobson mobile-only improvements. Original desktop artwork and borders remain. */
+.mobile-overview-copy,.mobile-contact-copy,.mobile-guild-copy{display:none}
+@media screen and (max-width: 820px){
+  html{-webkit-text-size-adjust:100%}
+  main{width:100%;min-width:0;padding:18px clamp(10px,3vw,22px) 40px}
+  main > *, main .grid > *, main .panel, .section-head > *, .featured-member > *,
+  .brp-top > *, .brp-lower > *, .brp-build-pair > *{min-width:0}
+  main img,main video,main iframe{max-width:100%}
+  main p,main li,main h1,main h2,main h3,main .button,main button,
+  main label,main summary,main .brp-facts dd{overflow-wrap:anywhere}
+  main h1{font-size:clamp(27px,6.5vw,44px)}
+  main h2{font-size:clamp(22px,5.5vw,28px)}
+  main h3{font-size:clamp(18px,4.6vw,23px)}
+  main .actions{gap:8px}
+  main .button,main button:not(.brp-build-node):not(.brp-gallery-dot):not(.guild-art-submit){min-height:44px;max-width:100%;white-space:normal;text-align:center}
+  main input:not([type=checkbox]),main textarea,main select{font-size:16px;max-width:100%}
+  main .grid,main .grid.three,main .guild-grid,main .resource-links,main .editor-fields{grid-template-columns:minmax(0,1fr)}
+  main .section-head{align-items:stretch;flex-direction:column}
+  .site-header .navigation-trim{display:flex;flex-direction:column;gap:6px;padding:7px}
+  .site-header .fantasy-nav,.site-header .fantasy-social{display:grid;width:100%;gap:6px;margin:0;white-space:normal}
+  .site-header .fantasy-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .site-header .fantasy-social{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .site-header .fantasy-nav a,.site-header .fantasy-social a{min-width:0;min-height:44px;font-size:14px;padding:7px 8px;white-space:normal;text-align:center;overflow-wrap:anywhere}
+  .site-header .fantasy-nav a::before,.site-header .fantasy-nav a::after,.site-header .fantasy-social a::before,.site-header .fantasy-social a::after{width:4px;height:4px}
+  /* Higher specificity than dynamically loaded overview-rework.css. */
+  main .bo-layout .bo-row{width:100%;grid-template-columns:minmax(0,1fr)}
+  main .bo-layout .bo-section{overflow:visible;min-width:0}
+  main .bo-layout .bo-stage.bo-wide-art,main .bo-layout .bo-challenge .bo-stage:not(.bo-wide-art),
+  main .bo-layout .bo-challenge .bo-tile{min-width:0;max-width:100%}
+  main .bo-layout .bo-stage .bo-graphic{width:100%;height:auto}
+  .bo-section.mobile-copy-ready .bo-hotspot{display:none}
+  .mobile-overview-copy{display:block;padding:16px 15px;background:linear-gradient(#20374f,#102235);color:#f5e7cd;font-size:16px;line-height:1.55}
+  .mobile-overview-copy h2{margin:0 0 10px;color:#ffe1a0}
+  .mobile-overview-copy p{margin:0 0 10px}
+  .mobile-overview-copy p:last-child{margin-bottom:0}
+  .mobile-overview-copy .mobile-community-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .mobile-overview-copy .mobile-community-links a{font-size:14px}
+  .why-rp-guide .why-rp-card{height:auto;overflow:visible}
+  .why-rp-guide .why-rp-scroll{overflow:visible;scrollbar-gutter:auto;flex:initial;font-size:17px}
+  .character-nav{flex-wrap:wrap;gap:8px}
+  .character-nav .character-tabs{flex-wrap:wrap;max-width:100%;gap:6px}
+  .character-nav .character-tabs a{width:44px;height:44px}
+  .brp-profile .brp-top,.brp-profile .brp-lower,.brp-profile .brp-build-pair{grid-template-columns:minmax(0,1fr)}
+  .brp-profile .brp-lore-scroll,.brp-profile .brp-journal-scroll,
+  .brp-profile .brp-story-frame .brp-lore-scroll,.brp-profile .brp-journal-scroll:has(.bj-video){height:auto;max-height:none;min-height:0;overflow:visible}
+  .brp-profile .brp-left-stack,.brp-profile .brp-right-stack{grid-template-rows:auto;align-content:start}
+  .brp-profile .brp-gear-grid{max-height:none;overflow:visible}
+  main .brp-clip-iframe,main .bj-video-media.bj-twitch{min-height:0;height:auto;aspect-ratio:16/9}
+  .brp-build-scroller{max-width:100%;overflow:auto;overscroll-behavior:auto}
+  .mobile-contact-copy{display:block;text-align:center;padding:10px;color:#ffe0a0;font-size:16px;overflow-wrap:anywhere;background:#162b40}
+  .mobile-guild-copy{display:block;text-align:center;padding:8px 5px;font-size:16px;color:#f5e7cd}
+  .guild-search{min-width:0;width:100%}
+  .guild-art-hero{aspect-ratio:auto;overflow:visible}
+  .guild-art-hero > img{aspect-ratio:1717 / 465;object-fit:cover;object-position:top}
+  .guild-art-hero .guild-art-submit{position:static;width:100%;min-height:44px;margin:8px 0 0;padding:9px 14px;color:#ffe8ae;border:2px solid #d9ad60;border-radius:6px;background:linear-gradient(#28466c,#10243d);font-weight:700}
+  .guild-art-hero .guild-art-submit span{position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}
+  .guild-art-hero .guild-art-submit::after{content:none}
+  .resource-guide .actions .button,.guild-card .button,.featured-member .button{white-space:normal}
+  .squad-roster-board .squad-roster-card .squad-name{white-space:normal;overflow-wrap:anywhere;text-overflow:clip;font-size:clamp(15px,3.7vw,23px)}
+  .squad-roster-board .squad-character-meta{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+}
+@media screen and (max-width:620px){
+  main .panel{padding:15px}
+  .brp-profile{padding:6px;gap:14px}
+  .brp-profile .panel:not(.brp-original-art),.brp-profile .brp-highlights,.brp-profile .brp-story-frame{border-width:11px;padding:10px}
+  .brp-profile .brp-gear-grid,.brp-profile .brp-highlights-list{grid-template-columns:minmax(0,1fr)}
+  .squad-roster-board .squad-roster-list{--orb-size:clamp(56px,19cqw,95px);gap:16px}
+  .squad-roster-board .squad-roster-card{grid-template-columns:var(--orb-size) minmax(0,1fr) 10px;gap:7px;min-height:calc(var(--orb-size) + 14px);padding:6px 7px 6px 0}
+  .squad-roster-board .squad-roster-card .compact-progress.living-ready{grid-template-columns:minmax(0,1fr) auto;gap:3px 5px}
+  .squad-roster-board .squad-roster-card .compact-label>span{font-size:11px;line-height:1.25}
+  .squad-roster-board .squad-roster-card .compact-label>span:first-child{grid-column:1;white-space:normal;overflow-wrap:anywhere}
+  .squad-roster-board .squad-roster-card .compact-label>span:last-child{grid-column:2}
+  .squad-roster-board .squad-roster-card .compact-progress .living-canvas{grid-column:1/-1;grid-row:2;height:7px}
+  .squad-roster-board .squad-roster-card:hover{transform:none}
+  .featured-member{grid-template-columns:65px minmax(0,1fr);gap:10px}
+  .featured-member .member-portrait{width:65px;height:65px}
+  footer{padding:18px 12px}
+}
+@media screen and (max-width:360px){
+ .site-header .fantasy-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mobile-overview-copy .mobile-community-links{grid-template-columns:minmax(0,1fr)}
+ .brp-profile .brp-facts{grid-template-columns:minmax(0,1fr)}
+ .character-nav .character-tabs{gap:4px}
+}
