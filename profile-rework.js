@@ -22,32 +22,25 @@ function gear(c){
  return p;
 }
 
-// Story scenes are configured separately in story-gallery.js.
-function storyGallery(c){
- const p=panel('Bjorbson Bristlebeard: Tempered By Betrayal','brp-story-gallery');
- p.setAttribute('aria-label','Illustrated character story');
- const configured=window.BROBSON_STORY_GALLERIES?.[c.id]||[];
- const slides=(Array.isArray(configured)?configured:[]).filter(x=>x&&typeof x.src==='string'&&(/^(?:assets\/|story-images\/)[\w./-]+$/i.test(x.src)||url(x.src)));
- const viewport=el('div','brp-gallery-viewport'),img=el('img','brp-gallery-image'),empty=el('div','brp-gallery-empty');
- empty.append(el('span','brp-gallery-empty-title','Story illustrations coming soon'));
- const caption=el('p','brp-gallery-caption'),controls=el('div','brp-gallery-controls');
- const prev=el('button','brp-gallery-arrow','‹'),next=el('button','brp-gallery-arrow','›'),counter=el('span','brp-gallery-count'),dots=el('div','brp-gallery-dots');
- for(const [button,label] of [[prev,'Previous story illustration'],[next,'Next story illustration']]){button.type='button';button.setAttribute('aria-label',label)}
- caption.setAttribute('aria-live','polite');counter.setAttribute('aria-live','polite');img.decoding='async';
- let current=0;
- viewport.append(img,empty);controls.append(prev,counter,next);p.append(viewport,caption,controls,dots);
- const dotButtons=slides.map((slide,i)=>{const b=el('button','brp-gallery-dot');b.type='button';b.setAttribute('aria-label','Show illustration '+(i+1));b.addEventListener('click',()=>show(i));dots.append(b);return b});
- function show(i){
-  if(!slides.length){img.hidden=true;empty.hidden=false;caption.hidden=true;prev.disabled=next.disabled=true;counter.textContent='No illustrations yet';dots.hidden=true;return}
-  current=(i+slides.length)%slides.length;const slide=slides[current];
-  empty.hidden=true;img.hidden=false;img.alt=slide.alt||slide.title||'Story illustration '+(current+1);caption.textContent=[slide.title,slide.caption].filter(Boolean).join(' — ');caption.hidden=!caption.textContent;
-  img.onerror=()=>{img.hidden=true;empty.hidden=false;empty.firstChild.textContent='Illustration unavailable'};
-  img.src=slide.src;counter.textContent=(current+1)+' / '+slides.length;prev.disabled=next.disabled=slides.length<2;dots.hidden=slides.length<2;
-  dotButtons.forEach((b,j)=>{if(j===current)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
- }
- prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));
- p.addEventListener('keydown',e=>{if(slides.length<2)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(current+(e.key==='ArrowLeft'?-1:1))}});
- show(0);return p;
+// Bjorbson's illustrated story is now a YouTube video, not a slideshow.
+function storyVideo(){
+ const p=panel('Bjorbson Bristlebeard: Tempered By Betrayal','brp-story-video');
+ p.setAttribute('aria-label','Illustrated character story video');
+ const viewport=el('div','brp-story-video-viewport');
+ const player=el('iframe','brp-story-video-player');
+ player.src='https://www.youtube-nocookie.com/embed/wY1kXE_t65k?playsinline=1';
+ player.title='Bjorbson Bristlebeard: Tempered By Betrayal (WoW Forever)';
+ player.loading='lazy';
+ player.referrerPolicy='strict-origin-when-cross-origin';
+ player.setAttribute('allow','accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share');
+ player.allowFullscreen=true;
+ viewport.append(player);
+ const watch=el('a','brp-story-video-link','Watch on YouTube ↗');
+ watch.href='https://www.youtube.com/watch?v=wY1kXE_t65k';
+ watch.target='_blank';
+ watch.rel='noopener noreferrer';
+ p.append(viewport,watch);
+ return p;
 }
 function gearPortrait(c,top){
  const figure=el('figure','brp-gear-portrait');
@@ -124,7 +117,7 @@ function upgrade(){
   more.append(toggle,full);first.append(more);
  }else section('Backstory',c.backstory);section('Moral compass',c.compass);section('Signature attitude',c.attitude);section('Roleplay one-liners',c.quotes||[]);
  storyFrame.append(scroll);const stack=el('div','brp-left-stack');stack.append(passport);if(!newBjorbsonLayout&&summaries.children.length)stack.append(highlights);
- if(newBjorbsonLayout){const storyStack=el('div','brp-right-stack'),gallery=storyGallery(c);gallery.classList.add('brp-motion-frame');storyStack.append(gallery,storyFrame);upper.append(stack,storyStack)}else upper.append(stack,storyFrame);
+ if(newBjorbsonLayout){const storyStack=el('div','brp-right-stack'),video=storyVideo();video.classList.add('brp-motion-frame');storyStack.append(video,storyFrame);upper.append(stack,storyStack)}else upper.append(stack,storyFrame);
  const lower=el('div','brp-lower');
  let prof=find(oldPanels,'Professions')||panel('Professions','');prof.classList.add('brp-professions');
  const secondary=['First Aid','Cooking','Fishing'],recorded=(c.professions||[]).map(p=>String(p.name).toLowerCase());
