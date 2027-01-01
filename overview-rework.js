@@ -31,7 +31,24 @@
     art.style.aspectRatio=w+'/'+h;art.style.backgroundSize=(1536/w*100)+'% '+(865/h*100)+'%';
     art.style.backgroundPosition=(w===1536?0:x/(1536-w)*100)+'% '+(y/(865-h)*100)+'%';
     section.append(art);
-    if(key==='challenge')section.append(light('bo-lantern'),light('bo-anvil'));
+    if(key==='challenge'){
+      const lantern=light('bo-lantern'),anvil=light('bo-anvil');
+      section.append(lantern,anvil);
+      // Keep the original sprite tile as a fallback, but use the new,
+      // full-width 2:1 graphic at its native aspect ratio when it loads.
+      const img=make('img','bo-tile');
+      img.width=1774;img.height=887;
+      img.alt='Challenge Overview. Brobson is taking on WoW Forever with a self-imposed Self-Found challenge on the NA RP Ruleset. Every Alliance character will be part of one interconnected warband. Gather and craft our own resources, gear, food, and consumables. No player trading. No Auction House. Use this site to get caught up on content and progress, join the community and submit your character’s story to be featured, check out the in-game guild, and more!';
+      img.style.cssText='display:block;width:100%;height:auto;background:none';
+      img.onload=()=>{
+        if(art.parentNode!==section)return;
+        art.replaceWith(img);
+        // Reposition existing firelight effects around the new illustration.
+        Object.assign(lantern.style,{left:'84.5%',top:'24%',width:'6.7%',height:'16%'});
+        Object.assign(anvil.style,{left:'90.6%',top:'42%',width:'8.1%',height:'30%'});
+      };
+      img.src=new URL('Brobson-Challenge-Overview.webp',base).href;
+    }
     if(key==='community'){
       const c=window.CONTENT||{};
       const links=[
