@@ -67,6 +67,6 @@ function treePanel(title,raw){
  for(const group of groups.keys()){const b=el('button','brp-build-tab',group);b.type='button';b.addEventListener('click',()=>render(group));buttons.push([group,b]);tabs.append(b)}
  render(groups.keys().next().value);return p;
 }
-function build(c){const wrapper=el('div','brp-profile-extras'),trees=el('div','brp-build-pair');trees.append(treePanel('Legacy Points',c.profileExtras?.legacy),treePanel('Talents',c.profileExtras?.talents));wrapper.append(highlights(c),trees);return wrapper}
+function build(c){const wrapper=el('div','brp-profile-extras'),trees=el('div','brp-build-pair');trees.append(treePanel('Talents',c.profileExtras?.talents),treePanel('Legacy Points',c.profileExtras?.legacy));wrapper.append(highlights(c),trees);return wrapper}
 window.BrobsonProfileExtras={build};
 })();

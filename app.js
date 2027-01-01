@@ -66,7 +66,43 @@ function rules(){
  return `<article class="series-guide refreshed-overview"><section class="overview-hero"><img src="${curl('overview_art','assets/SeriesOverview.webp')}" alt="Adventurers setting out across snowy mountains"><div><h1>${ct('overview_title')}</h1><p>${ct('overview_intro')}</p><a class="button primary" href="#squad">Meet the squad</a></div></section><figure class="original-guide"><img class="artwork" src="${rulesGraphic()}" alt="Illustrated self-found challenge, five rules, and inspiration. The editable text version follows below." width="1536" height="1024"></figure><div class="overview-columns"><section class="panel challenge-card"><h2>${ct('challenge_title')}</h2><ul>${clines('challenge_items').map(x=>'<li>'+x+'</li>').join('')}</ul><div class="actions"><a class="button" href="${curl('twitch_url')}" target="_blank" rel="noopener">Twitch</a><a class="button" href="${curl('youtube_url')}" target="_blank" rel="noopener">YouTube</a></div></section><section class="panel rules-card"><h2>${ct('rules_title')}</h2><ol class="rule-list">${cards}</ol></section><section class="panel inspiration-card"><h2>${ct('inspiration_title')}</h2>${clines('inspiration_body').map(x=>'<p>'+x+'</p>').join('')}</section></div>${communityCTA()}</article>`;
 }
 function why(){
- return `<article class="themed-guide"><h1 class="sr-only">${ct('rp_title')}</h1><img class="artwork" src="${curl('rp_art','assets/WhyRP.webp')}" alt="Roleplay illustration"><h2 class="ornate-heading">${ct('rp_title')}</h2><div class="grid three">${[1,2,3].map(i=>`<section class="panel"><h2>${ct('rp_'+i+'_title')}</h2><p>${ct('rp_'+i+'_body')}</p></section>`).join('')}</div></article>`;
+ return `<article class="themed-guide why-rp-guide"><h1 class="sr-only">${ct('rp_title')}</h1><img class="artwork" src="${curl('rp_art','assets/WhyRP.webp')}" alt="Roleplay illustration"><h2 class="ornate-heading">${ct('rp_title')}</h2><div class="grid three why-rp-cards">${[1,2,3].map(i=>`<section class="panel why-rp-card"><h2 id="why-rp-heading-${i}">${ct('rp_'+i+'_title')}</h2><div class="why-rp-scroll" role="region" aria-labelledby="why-rp-heading-${i}"><p>${ct('rp_'+i+'_body')}</p></div></section>`).join('')}</div></article>`;
+}
+// Size the three Why RP cards to the shortest complete card, with enough
+// space for at least two lines of body copy beneath the tallest heading.
+let whyRpResizeObserver=null;
+function sizeWhyRpCards(){
+ const group=root.querySelector('.why-rp-cards');
+ if(!group)return;
+ const cards=[...group.querySelectorAll('.why-rp-card')];
+ if(!cards.length)return;
+ group.style.removeProperty('--why-rp-card-height');
+ const natural=cards.map(card=>card.getBoundingClientRect().height);
+ const minimum=cards.map(card=>{
+  const body=card.querySelector('.why-rp-scroll');
+  const line=parseFloat(getComputedStyle(body).lineHeight)||28.8;
+  return card.getBoundingClientRect().height-body.getBoundingClientRect().height+2*line;
+ });
+ // Cap very long cards even if every text entry is lengthy.
+ const height=Math.ceil(Math.max(Math.max(...minimum),Math.min(460,...natural)));
+ group.style.setProperty('--why-rp-card-height',height+'px');
+ for(const card of cards){
+  const body=card.querySelector('.why-rp-scroll');
+  if(body.scrollHeight>body.clientHeight+1)body.tabIndex=0;
+  else body.removeAttribute('tabindex');
+ }
+}
+function watchWhyRpCards(){
+ const group=root.querySelector('.why-rp-cards');if(!group)return;
+ sizeWhyRpCards();
+ if(typeof ResizeObserver==='undefined')return;
+ let width=group.getBoundingClientRect().width;
+ whyRpResizeObserver=new ResizeObserver(()=>{
+  const current=group.getBoundingClientRect().width;
+  if(Math.abs(current-width)<.5)return;
+  width=current;sizeWhyRpCards();
+ });
+ whyRpResizeObserver.observe(group);
 }
 function profileNav(i){
  return '<div class="character-nav"><a href="#squad" class="button">← The Squad</a><div class="character-tabs" aria-label="Switch character">'+data.characters.map((c,n)=>'<a href="#character/'+n+'" '+(n===i?'aria-current="page"':'')+' aria-label="'+e(c?c.name:'Character '+(n+1))+'">'+(n+1)+'</a>').join('')+'</div></div>';
@@ -98,7 +134,8 @@ function render(scroll=true){
  else if(route==='guild-admin')html=window.Guild.adminPage();
  else if(route==='editor'||route==='resources'){route='resources';html=resources();}
  else if(route==='rules')html=rules();else if(route==='why-rp')html=why();else if(/^character\/[0-4]$/.test(route))html=character(Number(route.split('/')[1]));else if(route==='squad'){html=squad();}else{route='rules';html=rules();}
- root.innerHTML=html; bindArtworkFallback(root); window.LivingBars?.mount(root); if(route!=='guild-admin')window.SiteAPI.track('view_'+(route.startsWith('character/')?'character':route.replace('-','_')));document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+route||(route.startsWith('character/')&&a.getAttribute('href')==='#squad'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ if(whyRpResizeObserver){whyRpResizeObserver.disconnect();whyRpResizeObserver=null;}
+ root.innerHTML=html; if(route==='why-rp')watchWhyRpCards(); bindArtworkFallback(root); window.LivingBars?.mount(root); if(route!=='guild-admin')window.SiteAPI.track('view_'+(route.startsWith('character/')?'character':route.replace('-','_')));document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+route||(route.startsWith('character/')&&a.getAttribute('href')==='#squad'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  document.title=(route.startsWith('character/')?(data.characters[Number(route.split('/')[1])]?.name||'Character'):({'squad':'The Squad','rules':'Series Overview','why-rp':'Why RP?','resources':'Build Your Own Adventure','guild':'Guild Hall','guild-admin':'Guild Administration'}[route]))+' | '+cv('site_title');
  if(route==='resources')document.querySelector('#print-guide').onclick=()=>window.print();
  if(route==='guild')window.Guild.bind();

@@ -593,3 +593,25 @@ main .brp-lore-part p {
 @media print {
  .resource-contact-banner {box-shadow:none;break-inside:avoid;margin:0 0 12px;}
 }
+
+/* Why RP? — equal-height reading boxes with minimal empty space. */
+.why-rp-guide .why-rp-cards{align-items:start}
+.why-rp-guide .why-rp-card{
+ display:flex;flex-direction:column;min-width:0;
+ height:var(--why-rp-card-height,auto);overflow:hidden;
+}
+.why-rp-guide .why-rp-card h2{font-size:30px;flex:0 0 auto;margin:0 0 12px}
+.why-rp-guide .why-rp-scroll{
+ min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;
+ scrollbar-gutter:stable;scrollbar-color:#a16c26 #efd5a0;
+ font-size:18px;line-height:1.6;
+}
+.why-rp-guide .why-rp-scroll p{font-size:inherit;line-height:inherit;margin:0}
+.why-rp-guide .why-rp-scroll:focus-visible{outline:2px solid #946322;outline-offset:2px}
+.why-rp-guide .why-rp-scroll::-webkit-scrollbar{width:9px}
+.why-rp-guide .why-rp-scroll::-webkit-scrollbar-track{background:#efd5a0;border-radius:8px}
+.why-rp-guide .why-rp-scroll::-webkit-scrollbar-thumb{background:#a16c26;border-radius:8px;border:1px solid #f4ddb2}
+@media print{
+ .why-rp-guide .why-rp-card{height:auto!important;overflow:visible}
+ .why-rp-guide .why-rp-scroll{overflow:visible;scrollbar-gutter:auto}
+}

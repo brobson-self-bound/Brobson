@@ -24,3 +24,24 @@
 @media(max-width:720px){.bo-row{grid-template-columns:1fr;gap:14px}.bo-challenge{overflow-x:auto}.bo-challenge .bo-tile{min-width:620px}.bo-challenge .bo-light{display:none}}
 @media(prefers-reduced-motion:reduce){.bo-section::after,.bo-light,.bo-ember{animation:none}.bo-light,.bo-ember{opacity:0}}
 @media print{.bo-section::after,.bo-banner-fx,.bo-light{display:none}.bo-tile{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Full-width 2:1 overview graphics. Keep the artwork's native aspect ratio
+   and preserve the community buttons as functional keyboard-accessible links. */
+.bo-row{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:20px}
+.bo-stage{position:relative;min-width:0;width:100%}
+.bo-stage .bo-graphic{display:block;width:100%;height:auto;background:none}
+.bo-wide-art .bo-lantern{left:84.5%;top:24%;width:6.7%;height:16%}
+.bo-wide-art .bo-anvil{left:90.6%;top:42%;width:8.1%;height:30%}
+.bo-wide-art .bo-hotspot{top:75.3%;height:19.3%}
+.bo-wide-art .bo-discord{left:2.1%;width:23.5%}
+.bo-wide-art .bo-guild{left:26.1%;width:23.5%}
+.bo-wide-art .bo-twitch{left:50.2%;width:23.5%}
+.bo-wide-art .bo-story{left:74.1%;width:23.8%}
+@media(max-width:720px){
+ .bo-row{gap:16px;margin-top:16px}
+ .bo-section{overflow-x:auto;scrollbar-color:#b8863d #142337}
+ .bo-stage.bo-wide-art{min-width:620px}
+ .bo-challenge .bo-tile{min-width:0}
+ .bo-challenge .bo-stage:not(.bo-wide-art){min-width:620px}
+}
+@media print{.bo-stage.bo-wide-art{min-width:0}.bo-section{overflow:visible;break-inside:avoid}}
