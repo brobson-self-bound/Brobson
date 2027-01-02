@@ -1,0 +1,64 @@
+/* Overview only: preserve the existing challenge and 85%-wide secondary art. */
+main .bo-layout .bo-row {
+  gap: clamp(28px, 3.3vw, 44px);
+  margin-top: clamp(28px, 3.3vw, 44px);
+  margin-bottom: clamp(22px, 3vw, 38px);
+}
+main .bo-layout .bo-feature-row {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  min-width: 0;
+}
+main .bo-layout .bo-feature-row .bo-community { width: 100%; min-width: 0; }
+main .bo-layout .bo-meet-bjorbson {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  justify-self: center;
+  text-decoration: none;
+  border-radius: 5px;
+  outline-offset: 5px;
+  transition: transform 180ms ease, filter 180ms ease;
+  filter: drop-shadow(0 3px 5px #0009);
+}
+main .bo-layout .bo-meet-bjorbson picture,
+main .bo-layout .bo-meet-bjorbson img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+@media (hover:hover) and (pointer:fine) {
+  main .bo-layout .bo-meet-bjorbson:hover {
+    transform: translateY(-4px);
+    filter: drop-shadow(0 0 10px #e9bd657d);
+  }
+}
+main .bo-layout .bo-meet-bjorbson:focus-visible {
+  outline: 2px solid #ffe0a0;
+  filter: drop-shadow(0 0 10px #e9bd657d);
+}
+@media screen and (max-width:820px) {
+  main .bo-layout .bo-row { gap: 28px; margin-top: 28px; margin-bottom: 24px; }
+  main .bo-layout .bo-feature-row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  main .bo-layout .bo-meet-bjorbson { width: min(72%, 250px); }
+  /* Preserve the 16:9 aspect ratio on narrow phones rather than forcing
+     the desktop's 200px minimum height. */
+  main .brp-bjorbson-layout .brp-story-video .brp-story-video-viewport {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  main .brp-bjorbson-layout .brp-top > .brp-left-stack {
+    gap: 16px;
+    grid-template-rows: auto;
+    align-content: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main .bo-layout .bo-meet-bjorbson {
+    transition: none;
+  }
+  main .bo-layout .bo-meet-bjorbson:hover { transform: none; }
+}
